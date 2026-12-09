@@ -35,22 +35,25 @@ public class KepwareBaseCommandSettings : BaseCommandSettings
         if ((UserName is not null && UserName.IsSet && Password is not null && !Password.IsSet) ||
             (UserName is not null && !UserName.IsSet && Password is not null && Password.IsSet))
         {
-            return ValidationResult.Error("Both username and password must be set.");
+            return ValidationResult.Error("--username and --password must be given together.");
         }
 
         return ValidationResult.Success();
     }
 
-    public static ValidationResult IsValidName(string parameterValue)
-        => IsValidName("name", parameterValue);
-
+    /// <summary>
+    /// Validates a Kepware name, e.g. a channel or device name.
+    /// </summary>
+    /// <param name="option">The option, as it's typed, e.g. <c>--channel-name</c>.</param>
+    /// <param name="value">The option's value.</param>
+    /// <returns>Success, or an error that names the option.</returns>
     public static ValidationResult IsValidName(
-        string parameterName,
-        string parameterValue)
+        string option,
+        string value)
         => System.ComponentModel.DataAnnotations.KeyStringAttribute.TryIsValid(
-            parameterValue,
+            value,
             KepwareConfigurationClient.NameKeyStringAttribute,
             out var errorMessage)
             ? ValidationResult.Success()
-            : ValidationResult.Error($"--{parameterName}: {errorMessage}");
+            : ValidationResult.Error($"{option}: {errorMessage}");
 }

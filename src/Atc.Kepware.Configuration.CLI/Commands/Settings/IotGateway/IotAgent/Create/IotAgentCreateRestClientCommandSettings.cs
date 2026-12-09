@@ -90,7 +90,7 @@ public sealed class IotAgentCreateRestClientCommandSettings : IotAgentCreateComm
         if ((UrlUserName is not null && UrlUserName.IsSet && UrlPassword is not null && !UrlPassword.IsSet) ||
             (UrlUserName is not null && !UrlUserName.IsSet && UrlPassword is not null && UrlPassword.IsSet))
         {
-            return ValidationResult.Error("Both url-username and url-password must be set.");
+            return ValidationResult.Error("--url-username and --url-password must be given together.");
         }
 
         return ValidationResult.Success();

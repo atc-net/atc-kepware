@@ -23,7 +23,7 @@ public class IotAgentCreateCommandBaseSettings : KepwareBaseCommandSettings
             return validationResult;
         }
 
-        var isValidName = IsValidName(Name);
+        var isValidName = IsValidName("--name", Name);
         return isValidName.Successful
             ? ValidationResult.Success()
             : isValidName;

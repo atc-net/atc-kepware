@@ -32,12 +32,12 @@ public class DeviceCreateMtConnectClientCommandSettings : DeviceCreateCommandBas
 
         if (PortNumber is { IsSet: true, Value: < 0 or > 65535 })
         {
-            return ValidationResult.Error("Port number must be between 0 and 65535.");
+            return ValidationResult.Error("--port-number must be between 0 and 65535.");
         }
 
         if (ItemsPerRequest is { IsSet: true, Value: < 1 or > 100 })
         {
-            return ValidationResult.Error("Items per request must be between 1 and 100.");
+            return ValidationResult.Error("--items-per-request must be between 1 and 100.");
         }
 
         return ValidationResult.Success();

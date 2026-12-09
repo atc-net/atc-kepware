@@ -38,7 +38,7 @@ public class TagCreateCommandSettings : ChannelAndDeviceCommandBaseSettings
             return validationResult;
         }
 
-        var isValidName = IsValidName(Name);
+        var isValidName = IsValidName("--name", Name);
         if (!isValidName.Successful)
         {
             return isValidName;
