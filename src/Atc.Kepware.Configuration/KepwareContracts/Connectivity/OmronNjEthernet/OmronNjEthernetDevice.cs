@@ -8,6 +8,9 @@ internal sealed class OmronNjEthernetDevice : DeviceBase, IOmronNjEthernetDevice
     [JsonPropertyName("servermain.DEVICE_MODEL")]
     public OmronNjEthernetModel Model { get; set; } = OmronNjEthernetModel.OmronNj;
 
+    [JsonPropertyName("servermain.DEVICE_ID_STRING")]
+    public string DeviceId { get; set; } = string.Empty;
+
     [JsonPropertyName("omron_nj_ethernet.DEVICE_PORT_NUMBER")]
     public int Port { get; set; } = 44818;
 
@@ -27,5 +30,5 @@ internal sealed class OmronNjEthernetDevice : DeviceBase, IOmronNjEthernetDevice
     public OmronNjEthernetTagHierarchy TagHierarchy { get; set; } = OmronNjEthernetTagHierarchy.Expanded;
 
     public override string ToString()
-        => $"{base.ToString()}, {nameof(Model)}: {Model}, {nameof(Port)}: {Port}, {nameof(ConnectionSize)}: {ConnectionSize}, {nameof(InactivityWatchdog)}: {InactivityWatchdog}, {nameof(ArrayBlockSize)}: {ArrayBlockSize}, {nameof(PerformanceStatistics)}: {PerformanceStatistics}, {nameof(TagHierarchy)}: {TagHierarchy}";
+        => $"{base.ToString()}, {nameof(DeviceId)}: {DeviceId}, {nameof(Model)}: {Model}, {nameof(Port)}: {Port}, {nameof(ConnectionSize)}: {ConnectionSize}, {nameof(InactivityWatchdog)}: {InactivityWatchdog}, {nameof(ArrayBlockSize)}: {ArrayBlockSize}, {nameof(PerformanceStatistics)}: {PerformanceStatistics}, {nameof(TagHierarchy)}: {TagHierarchy}";
 }

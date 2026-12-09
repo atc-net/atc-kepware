@@ -13,6 +13,10 @@ internal sealed class YokogawaMxEthernetDeviceRequest : DeviceRequestBase, IYoko
     [JsonPropertyName("servermain.DEVICE_MODEL")]
     public YokogawaMxEthernetModel Model { get; set; } = YokogawaMxEthernetModel.Mx100;
 
+    [Required]
+    [JsonPropertyName("servermain.DEVICE_ID_STRING")]
+    public string DeviceId { get; set; } = string.Empty;
+
     [JsonPropertyName("yokogawa_mx.DEVICE_STOP_MX_ON_SHUTDOWN")]
     public bool StopMxOnShutdown { get; set; }
 
@@ -26,5 +30,5 @@ internal sealed class YokogawaMxEthernetDeviceRequest : DeviceRequestBase, IYoko
     public YokogawaMxEthernetDateFormat DateFormat { get; set; } = YokogawaMxEthernetDateFormat.MmDdYy;
 
     public override string ToString()
-        => $"{base.ToString()}, {nameof(Model)}: {Model}, {nameof(StopMxOnShutdown)}: {StopMxOnShutdown}, {nameof(DataHandling)}: {DataHandling}, {nameof(DateAndTime)}: {DateAndTime}, {nameof(DateFormat)}: {DateFormat}";
+        => $"{base.ToString()}, {nameof(DeviceId)}: {DeviceId}, {nameof(Model)}: {Model}, {nameof(StopMxOnShutdown)}: {StopMxOnShutdown}, {nameof(DataHandling)}: {DataHandling}, {nameof(DateAndTime)}: {DateAndTime}, {nameof(DateFormat)}: {DateFormat}";
 }

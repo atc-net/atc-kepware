@@ -17,6 +17,10 @@ public class YokogawaMxEthernetDeviceRequest : DeviceRequestBase, IYokogawaMxEth
     public YokogawaMxEthernetModel Model { get; set; } = YokogawaMxEthernetModel.Mx100;
 
     /// <inheritdoc />
+    [Required]
+    public string DeviceId { get; set; } = string.Empty;
+
+    /// <inheritdoc />
     public bool StopMxOnShutdown { get; set; }
 
     /// <inheritdoc />

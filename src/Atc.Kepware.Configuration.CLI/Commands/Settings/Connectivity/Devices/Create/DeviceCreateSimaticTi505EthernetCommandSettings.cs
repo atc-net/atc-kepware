@@ -2,6 +2,10 @@ namespace Atc.Kepware.Configuration.CLI.Commands.Settings.Connectivity.Devices.C
 
 public class DeviceCreateSimaticTi505EthernetCommandSettings : DeviceCreateCommandBaseSettings
 {
+    [CommandOption("--device-id <DEVICE-ID>")]
+    [Description("Device ID (IP address of the device, e.g., 192.168.1.1)")]
+    public string DeviceId { get; init; } = string.Empty;
+
     [CommandOption("--ip-protocol")]
     [Description("IP protocol (UDP or TCP)")]
     [DefaultValue(SimaticTi505EthernetIpProtocol.Udp)]
@@ -21,4 +25,20 @@ public class DeviceCreateSimaticTi505EthernetCommandSettings : DeviceCreateComma
     [Description("505 protocol (CAMP or CAMP Plus Packed Task Code)")]
     [DefaultValue(SimaticTi505EthernetProtocol.CampPlusPackedTaskCode)]
     public SimaticTi505EthernetProtocol Protocol { get; init; } = SimaticTi505EthernetProtocol.CampPlusPackedTaskCode;
+
+    public override ValidationResult Validate()
+    {
+        var validationResult = base.Validate();
+        if (!validationResult.Successful)
+        {
+            return validationResult;
+        }
+
+        if (string.IsNullOrEmpty(DeviceId))
+        {
+            return ValidationResult.Error("--device-id is required.");
+        }
+
+        return ValidationResult.Success();
+    }
 }

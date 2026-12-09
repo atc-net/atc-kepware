@@ -11,6 +11,11 @@ public interface IYokogawaGxEthernetDevice : IDeviceBase
     YokogawaGxEthernetModel Model { get; set; }
 
     /// <summary>
+    /// Gets or sets the device ID: the IP address of the device (e.g., 192.168.1.1).
+    /// </summary>
+    string DeviceId { get; set; }
+
+    /// <summary>
     /// Gets or sets a value indicating whether AS1 security option is enabled.
     /// </summary>
     bool As1SecurityOption { get; set; }

@@ -83,6 +83,7 @@ public sealed class DeviceCreateYokogawaGxEthernetCommand : AsyncCommand<DeviceC
                 : string.Empty,
 
             // Yokogawa GX Ethernet Specific Settings
+            DeviceId = settings.DeviceId,
             Model = settings.Model,
             As1SecurityOption = settings.As1SecurityOption,
             Username = settings.Username,

@@ -9,6 +9,9 @@ public class SimaticTi505EthernetDevice : DeviceBase, ISimaticTi505EthernetDevic
     public SimaticTi505EthernetDeviceModelType Model { get; set; } = SimaticTi505EthernetDeviceModelType.Model505Cp2572;
 
     /// <inheritdoc />
+    public string DeviceId { get; set; } = string.Empty;
+
+    /// <inheritdoc />
     public SimaticTi505EthernetIpProtocol IpProtocol { get; set; } = SimaticTi505EthernetIpProtocol.Udp;
 
     /// <inheritdoc />

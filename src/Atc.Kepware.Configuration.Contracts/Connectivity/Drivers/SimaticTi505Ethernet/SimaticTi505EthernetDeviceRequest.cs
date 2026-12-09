@@ -17,6 +17,10 @@ public class SimaticTi505EthernetDeviceRequest : DeviceRequestBase, ISimaticTi50
     public SimaticTi505EthernetDeviceModelType Model { get; set; } = SimaticTi505EthernetDeviceModelType.Model505Cp2572;
 
     /// <inheritdoc />
+    [Required]
+    public string DeviceId { get; set; } = string.Empty;
+
+    /// <inheritdoc />
     public SimaticTi505EthernetIpProtocol IpProtocol { get; set; } = SimaticTi505EthernetIpProtocol.Udp;
 
     /// <inheritdoc />

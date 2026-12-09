@@ -9,6 +9,9 @@ public class YokogawaMwEthernetDevice : DeviceBase, IYokogawaMwEthernetDevice
     public YokogawaMwEthernetModel Model { get; set; } = YokogawaMwEthernetModel.Mw100;
 
     /// <inheritdoc />
+    public string DeviceId { get; set; } = string.Empty;
+
+    /// <inheritdoc />
     public YokogawaMwEthernetDataHandling DataHandling { get; set; } = YokogawaMwEthernetDataHandling.None;
 
     /// <inheritdoc />

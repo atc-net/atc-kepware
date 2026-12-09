@@ -1,6 +1,7 @@
 global using System.Diagnostics;
 global using System.Diagnostics.CodeAnalysis;
 global using System.Reflection;
+global using System.Text.Json;
 global using System.Text.RegularExpressions;
 global using Atc.Kepware.Configuration.CLI;
 global using Atc.Kepware.Configuration.CLI.Commands.Settings;
@@ -13,8 +14,10 @@ global using Atc.Kepware.Configuration.CLI.Commands.Settings.IotGateway;
 global using Atc.Kepware.Configuration.CLI.Commands.Settings.IotGateway.IotAgent.Create;
 global using Atc.Kepware.Configuration.CLI.Commands.Settings.IotGateway.IotItem.Update;
 global using Atc.Kepware.Configuration.Contracts;
+global using Atc.Kepware.Configuration.Contracts.Connectivity;
 global using Atc.Kepware.Configuration.Options;
 global using Atc.Kepware.Configuration.Services;
+global using Mapster;
 global using Microsoft.Extensions.DependencyInjection;
 global using Microsoft.Extensions.Logging.Abstractions;
 global using Spectre.Console.Cli;

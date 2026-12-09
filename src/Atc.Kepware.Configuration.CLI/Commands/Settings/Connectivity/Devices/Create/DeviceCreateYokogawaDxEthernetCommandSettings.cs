@@ -2,6 +2,10 @@ namespace Atc.Kepware.Configuration.CLI.Commands.Settings.Connectivity.Devices.C
 
 public class DeviceCreateYokogawaDxEthernetCommandSettings : DeviceCreateCommandBaseSettings
 {
+    [CommandOption("--device-id <DEVICE-ID>")]
+    [Description("Device ID (IP address of the device, e.g., 192.168.1.1)")]
+    public string DeviceId { get; init; } = string.Empty;
+
     [CommandOption("--model")]
     [Description("Device model")]
     [DefaultValue(YokogawaDxEthernetModel.Dx102)]
@@ -66,4 +70,20 @@ public class DeviceCreateYokogawaDxEthernetCommandSettings : DeviceCreateCommand
     [Description("User function for AS1 security")]
     [DefaultValue(YokogawaDxEthernetUserFunction.Monitor)]
     public YokogawaDxEthernetUserFunction UserFunction { get; init; } = YokogawaDxEthernetUserFunction.Monitor;
+
+    public override ValidationResult Validate()
+    {
+        var validationResult = base.Validate();
+        if (!validationResult.Successful)
+        {
+            return validationResult;
+        }
+
+        if (string.IsNullOrEmpty(DeviceId))
+        {
+            return ValidationResult.Error("--device-id is required.");
+        }
+
+        return ValidationResult.Success();
+    }
 }

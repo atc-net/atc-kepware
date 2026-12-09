@@ -11,6 +11,11 @@ public interface ISimaticTi505EthernetDeviceRequest : IDeviceRequestBase
     SimaticTi505EthernetDeviceModelType Model { get; set; }
 
     /// <summary>
+    /// Gets or sets the device ID: the IP address of the device (e.g., 192.168.1.1).
+    /// </summary>
+    string DeviceId { get; set; }
+
+    /// <summary>
     /// Gets or sets the IP protocol (UDP or TCP).
     /// </summary>
     SimaticTi505EthernetIpProtocol IpProtocol { get; set; }

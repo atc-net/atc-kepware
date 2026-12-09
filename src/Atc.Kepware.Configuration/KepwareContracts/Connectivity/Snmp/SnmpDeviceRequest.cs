@@ -15,6 +15,11 @@ internal sealed class SnmpDeviceRequest : DeviceRequestBase, ISnmpDeviceRequest
     public SnmpVersionType SnmpVersion { get; set; } = SnmpVersionType.V2c;
 
     /// <inheritdoc />
+    [Required]
+    [JsonPropertyName("servermain.DEVICE_ID_STRING")]
+    public string DeviceId { get; set; } = string.Empty;
+
+    /// <inheritdoc />
     [Range(1, 65535)]
     [JsonPropertyName("snmp.DEVICE_COMMUNICATIONS_PORT")]
     public int Port { get; set; } = 161;
@@ -159,5 +164,5 @@ internal sealed class SnmpDeviceRequest : DeviceRequestBase, ISnmpDeviceRequest
 
     /// <inheritdoc />
     public override string ToString()
-        => $"{base.ToString()}, {nameof(SnmpVersion)}: {SnmpVersion}, {nameof(Port)}: {Port}";
+        => $"{base.ToString()}, {nameof(DeviceId)}: {DeviceId}, {nameof(SnmpVersion)}: {SnmpVersion}, {nameof(Port)}: {Port}";
 }

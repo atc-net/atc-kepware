@@ -2,6 +2,10 @@ namespace Atc.Kepware.Configuration.CLI.Commands.Settings.Connectivity.Devices.C
 
 public class DeviceCreateOmronNjEthernetCommandSettings : DeviceCreateCommandBaseSettings
 {
+    [CommandOption("--device-id <DEVICE-ID>")]
+    [Description("Device ID (IP address of the NJ controller, optionally followed by a CIP routing path, e.g., 192.168.1.1 or 10.10.110.2\\1\\0)")]
+    public string DeviceId { get; init; } = string.Empty;
+
     [CommandOption("--model")]
     [Description("Device model")]
     [DefaultValue(OmronNjEthernetModel.OmronNj)]
@@ -36,4 +40,20 @@ public class DeviceCreateOmronNjEthernetCommandSettings : DeviceCreateCommandBas
     [Description("Tag hierarchy display mode")]
     [DefaultValue(OmronNjEthernetTagHierarchy.Expanded)]
     public OmronNjEthernetTagHierarchy TagHierarchy { get; init; } = OmronNjEthernetTagHierarchy.Expanded;
+
+    public override ValidationResult Validate()
+    {
+        var validationResult = base.Validate();
+        if (!validationResult.Successful)
+        {
+            return validationResult;
+        }
+
+        if (string.IsNullOrEmpty(DeviceId))
+        {
+            return ValidationResult.Error("--device-id is required.");
+        }
+
+        return ValidationResult.Success();
+    }
 }

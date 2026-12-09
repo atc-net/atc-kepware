@@ -83,6 +83,7 @@ public sealed class DeviceCreateYokogawaMxEthernetCommand : AsyncCommand<DeviceC
                 : string.Empty,
 
             // Yokogawa MX Ethernet Specific Settings
+            DeviceId = settings.DeviceId,
             Model = settings.Model,
             StopMxOnShutdown = settings.StopMxOnShutdown,
             DataHandling = settings.DataHandling,

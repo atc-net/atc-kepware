@@ -11,6 +11,11 @@ public interface IYokogawaDxEthernetDevice : IDeviceBase
     YokogawaDxEthernetModel Model { get; set; }
 
     /// <summary>
+    /// Gets or sets the device ID: the IP address of the device (e.g., 192.168.1.1).
+    /// </summary>
+    string DeviceId { get; set; }
+
+    /// <summary>
     /// Gets or sets the data handling for out of range and error conditions.
     /// </summary>
     YokogawaDxEthernetDataHandling DataHandling { get; set; }

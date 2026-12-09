@@ -9,6 +9,9 @@ public class YokogawaDxpEthernetDevice : DeviceBase, IYokogawaDxpEthernetDevice
     public YokogawaDxpEthernetModel Model { get; set; } = YokogawaDxpEthernetModel.Dxp100;
 
     /// <inheritdoc />
+    public string DeviceId { get; set; } = string.Empty;
+
+    /// <inheritdoc />
     public YokogawaDxpEthernetDataHandling DataHandling { get; set; } = YokogawaDxpEthernetDataHandling.None;
 
     /// <inheritdoc />

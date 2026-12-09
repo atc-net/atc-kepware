@@ -83,6 +83,7 @@ public sealed class DeviceCreateSimaticTi505EthernetCommand : AsyncCommand<Devic
                 : string.Empty,
 
             // Simatic/TI 505 Ethernet Specific Settings
+            DeviceId = settings.DeviceId,
             IpProtocol = settings.IpProtocol,
             PortNumber = settings.PortNumber,
             RequestSize = settings.RequestSize,
