@@ -1,8 +1,8 @@
 namespace Atc.Kepware.Configuration.Tests.Services;
 
-/// <summary>
+/// <content>
 /// Connectivity-related tests for <see cref="KepwareConfigurationClient"/>.
-/// </summary>
+/// </content>
 public sealed partial class KepwareConfigurationClientTests
 {
     [Fact]
@@ -260,7 +260,7 @@ public sealed partial class KepwareConfigurationClientTests
         var result = await client.SearchTags(
             "Channel",
             "Device",
-            query!,
+            query,
             CancellationToken.None);
 
         // Assert

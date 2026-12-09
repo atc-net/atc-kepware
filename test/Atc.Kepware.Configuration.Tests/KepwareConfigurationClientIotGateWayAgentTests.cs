@@ -23,7 +23,7 @@ public sealed class KepwareConfigurationClientIotGateWayAgentTests
 
         // Act
         var parameters = new object[] { clientName, iotItemName, null };
-        var result = (bool?)methodInfo!.Invoke(client, parameters) ?? false;
+        var result = (bool?)methodInfo.Invoke(client, parameters) ?? false;
 
         // Assert
         Assert.Equal(expectedIsValid, result);

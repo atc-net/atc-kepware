@@ -1,9 +1,9 @@
 // ReSharper disable CheckNamespace
 namespace Atc.Kepware.Configuration.Services;
 
-/// <summary>
+/// <content>
 /// KepwareConfigurationClient - Handles Omni Flow Computer meter calls.
-/// </summary>
+/// </content>
 /// <remarks>
 /// Omni Flow Computer meters are auto-generated and cannot be created or deleted via API.
 /// Only read and update operations are available.

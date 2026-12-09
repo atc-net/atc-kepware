@@ -81,7 +81,7 @@ public sealed class DeviceCreateAlstomRedundantEthernetCommand : AsyncCommand<De
         if (settings.Description is not null &&
             settings.Description.IsSet)
         {
-            request.Description = settings.Description.Value!;
+            request.Description = settings.Description.Value;
         }
 
         if (settings.PrimaryNormalPort > 0)

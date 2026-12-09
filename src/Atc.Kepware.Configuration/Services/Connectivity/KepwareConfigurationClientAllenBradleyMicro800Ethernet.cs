@@ -1,9 +1,9 @@
 // ReSharper disable CheckNamespace
 namespace Atc.Kepware.Configuration.Services;
 
-/// <summary>
+/// <content>
 /// KepwareConfigurationClient - Handles Allen-Bradley Micro800 Ethernet calls.
-/// </summary>
+/// </content>
 [SuppressMessage("Design", "MA0048:File name must match type name", Justification = "OK - By Design.")]
 public sealed partial class KepwareConfigurationClient
 {
@@ -18,7 +18,7 @@ public sealed partial class KepwareConfigurationClient
             cancellationToken);
 
         if (response is { CommunicationSucceeded: true, HasData: true } &&
-            !response.Data!.DeviceDriver.Equals(DriverType.AllenBradleyMicro800Ethernet.GetDescription(), StringComparison.Ordinal))
+            !response.Data.DeviceDriver.Equals(DriverType.AllenBradleyMicro800Ethernet.GetDescription(), StringComparison.Ordinal))
         {
             return new HttpClientRequestResult<AllenBradleyMicro800EthernetChannel?>(HttpStatusCode.NotFound, data: null, $"Retrieved channel '{channelName}' is not a '{DriverType.AllenBradleyMicro800Ethernet.GetDescription()}' channel.");
         }
@@ -39,7 +39,7 @@ public sealed partial class KepwareConfigurationClient
             cancellationToken);
 
         if (response is { CommunicationSucceeded: true, HasData: true } &&
-            !response.Data!.Driver.Equals(DriverType.AllenBradleyMicro800Ethernet.GetDescription(), StringComparison.Ordinal))
+            !response.Data.Driver.Equals(DriverType.AllenBradleyMicro800Ethernet.GetDescription(), StringComparison.Ordinal))
         {
             return new HttpClientRequestResult<AllenBradleyMicro800EthernetDevice?>(HttpStatusCode.NotFound, data: null, $"Retrieved device '{deviceName}' is not a '{DriverType.AllenBradleyMicro800Ethernet.GetDescription()}' device.");
         }

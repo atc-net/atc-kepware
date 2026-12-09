@@ -54,6 +54,6 @@ public class KepwareBaseCommandSettings : BaseCommandSettings
             value,
             KepwareConfigurationClient.NameKeyStringAttribute,
             out var errorMessage)
-            ? ValidationResult.Success()
-            : ValidationResult.Error($"{option}: {errorMessage}");
+                ? ValidationResult.Success()
+                : ValidationResult.Error($"{option}: {errorMessage}");
 }

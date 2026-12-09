@@ -105,7 +105,7 @@ public sealed class ServiceCollectionExtensionsTests
     public void AddKepwareConfiguration_WithNullServices_ShouldThrow()
     {
         // Arrange
-        IServiceCollection services = null!;
+        IServiceCollection services = null;
         var baseUri = new Uri("https://localhost:57412/config/v1/");
 
         // Act
@@ -123,7 +123,7 @@ public sealed class ServiceCollectionExtensionsTests
         var services = new ServiceCollection();
 
         // Act
-        var act = () => services.AddKepwareConfiguration(null!, "Admin", "Password");
+        var act = () => services.AddKepwareConfiguration(null, "Admin", "Password");
 
         // Assert
         act.Should().Throw<ArgumentNullException>()
@@ -137,7 +137,7 @@ public sealed class ServiceCollectionExtensionsTests
         var services = new ServiceCollection();
 
         // Act
-        var act = () => services.AddKepwareConfiguration((KepwareConfigurationOptions)null!);
+        var act = () => services.AddKepwareConfiguration((KepwareConfigurationOptions)null);
 
         // Assert
         act.Should().Throw<ArgumentNullException>()
@@ -151,7 +151,7 @@ public sealed class ServiceCollectionExtensionsTests
         var services = new ServiceCollection();
 
         // Act
-        var act = () => services.AddKepwareConfiguration((Action<KepwareConfigurationOptions>)null!);
+        var act = () => services.AddKepwareConfiguration((Action<KepwareConfigurationOptions>)null);
 
         // Assert
         act.Should().Throw<ArgumentNullException>()

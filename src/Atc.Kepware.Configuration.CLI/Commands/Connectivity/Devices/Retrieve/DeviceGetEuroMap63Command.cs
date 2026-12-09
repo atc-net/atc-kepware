@@ -42,7 +42,7 @@ public sealed class DeviceGetEuroMap63Command : AsyncCommand<ChannelAndDeviceCom
 
             if (result is { CommunicationSucceeded: true, HasData: true })
             {
-                var item = result.Data!;
+                var item = result.Data;
                 var properties = item.GetType().GetPublicProperties();
                 foreach (var property in properties)
                 {

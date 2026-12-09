@@ -1,8 +1,8 @@
 namespace Atc.Kepware.Configuration.Services;
 
-/// <summary>
+/// <content>
 /// KepwareConfigurationClient LoggerMessages.
-/// </summary>
+/// </content>
 [SuppressMessage("Design", "MA0048:File name must match type name", Justification = "OK - By Design")]
 [SuppressMessage("Performance", "CA1822:Mark members as static", Justification = "OK")]
 public partial class KepwareConfigurationClient

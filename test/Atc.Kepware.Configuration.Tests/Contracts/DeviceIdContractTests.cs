@@ -29,8 +29,8 @@ public sealed class DeviceIdContractTests
         // Arrange
         var publicType = GetPublicType($"{driver}DeviceRequest", driver);
         var kepwareType = GetKepwareType($"{driver}DeviceRequest", driver);
-        var request = Activator.CreateInstance(publicType)!;
-        publicType.GetProperty(nameof(DeviceId))!.SetValue(request, DeviceId);
+        var request = Activator.CreateInstance(publicType);
+        publicType.GetProperty(nameof(DeviceId)).SetValue(request, DeviceId);
 
         // Act
         var kepwareRequest = request.Adapt(publicType, kepwareType);
@@ -49,11 +49,11 @@ public sealed class DeviceIdContractTests
         var kepwareType = GetKepwareType($"{driver}Device", driver);
 
         // Act
-        var kepwareDevice = JsonSerializer.Deserialize("{" + DeviceIdJson + "}", kepwareType)!;
+        var kepwareDevice = JsonSerializer.Deserialize("{" + DeviceIdJson + "}", kepwareType);
         var device = kepwareDevice.Adapt(kepwareType, publicType);
 
         // Assert
-        publicType.GetProperty(nameof(DeviceId))!.GetValue(device).Should().Be(DeviceId);
+        publicType.GetProperty(nameof(DeviceId)).GetValue(device).Should().Be(DeviceId);
     }
 
     private static Type GetPublicType(
@@ -61,12 +61,12 @@ public sealed class DeviceIdContractTests
         string driver)
         => typeof(DeviceRequestBase).Assembly.GetType(
             $"Atc.Kepware.Configuration.Contracts.Connectivity.Drivers.{driver}.{typeName}",
-            throwOnError: true)!;
+            throwOnError: true);
 
     private static Type GetKepwareType(
         string typeName,
         string driver)
         => typeof(KepwareConfigurationClient).Assembly.GetType(
             $"Atc.Kepware.Configuration.KepwareContracts.Connectivity.{driver}.{typeName}",
-            throwOnError: true)!;
+            throwOnError: true);
 }

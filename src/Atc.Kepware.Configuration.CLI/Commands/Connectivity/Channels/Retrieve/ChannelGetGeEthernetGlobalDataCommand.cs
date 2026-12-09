@@ -41,7 +41,7 @@ public sealed class ChannelGetGeEthernetGlobalDataCommand : AsyncCommand<Channel
 
             if (result is { CommunicationSucceeded: true, HasData: true })
             {
-                var item = result.Data!;
+                var item = result.Data;
                 var properties = item.GetType().GetPublicProperties();
                 foreach (var property in properties)
                 {

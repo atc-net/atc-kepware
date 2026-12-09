@@ -43,7 +43,7 @@ public sealed class MetersGetAbbTotalflowCommand : AsyncCommand<MeterCommandBase
 
             if (result is { CommunicationSucceeded: true, HasData: true })
             {
-                foreach (var item in result.Data!)
+                foreach (var item in result.Data)
                 {
                     var properties = item.GetType().GetPublicProperties();
                     foreach (var property in properties)

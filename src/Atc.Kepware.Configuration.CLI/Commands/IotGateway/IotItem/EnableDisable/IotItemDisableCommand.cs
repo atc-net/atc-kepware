@@ -70,7 +70,7 @@ public sealed class IotItemDisableCommand : AsyncCommand<IotItemGetCommandSettin
 
             var result = await kepwareConfigurationClient.DisableIotAgentIotItem(
                 settings.IotAgentName,
-                iotAgentResult.Data!.ProjectId,
+                iotAgentResult.Data.ProjectId,
                 CommandHelper.GetIotItemInternalNameFromServerTag(settings.ServerTag),
                 cancellationToken);
 
