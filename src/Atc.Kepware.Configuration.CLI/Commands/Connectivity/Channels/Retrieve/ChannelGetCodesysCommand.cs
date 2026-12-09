@@ -41,7 +41,7 @@ public sealed class ChannelGetCodesysCommand : AsyncCommand<ChannelGetCommandSet
 
             if (result is { CommunicationSucceeded: true, HasData: true })
             {
-                var item = result.Data!;
+                var item = result.Data;
                 var properties = item.GetType().GetPublicProperties();
                 foreach (var property in properties)
                 {

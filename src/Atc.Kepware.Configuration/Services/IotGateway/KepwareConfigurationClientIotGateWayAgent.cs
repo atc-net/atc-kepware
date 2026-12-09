@@ -1,9 +1,9 @@
 // ReSharper disable CheckNamespace
 namespace Atc.Kepware.Configuration.Services;
 
-/// <summary>
+/// <content>
 /// KepwareConfigurationClient - Handles Iot Gateway calls for Agents and Iot Items.
-/// </summary>
+/// </content>
 [SuppressMessage("Design", "MA0048:File name must match type name", Justification = "OK - By Design.")]
 public sealed partial class KepwareConfigurationClient
 {
@@ -17,8 +17,8 @@ public sealed partial class KepwareConfigurationClient
             iotAgentName,
             iotItemName: null,
             out var errorMessage)
-            ? Task.FromResult(HttpClientRequestResultFactory<bool>.CreateBadRequest(errorMessage!))
-            : InvokeIsIotAgentDefined(iotAgentName, cancellationToken);
+                ? Task.FromResult(HttpClientRequestResultFactory<bool>.CreateBadRequest(errorMessage!))
+                : InvokeIsIotAgentDefined(iotAgentName, cancellationToken);
     }
 
     public Task<HttpClientRequestResult<IotAgentBase?>> GetIotAgentBase(
@@ -31,8 +31,8 @@ public sealed partial class KepwareConfigurationClient
             iotAgentName,
             iotItemName: null,
             out var errorMessage)
-            ? Task.FromResult(HttpClientRequestResultFactory<IotAgentBase>.CreateBadRequest(errorMessage!))
-            : InvokeGetIotAgentBase(iotAgentName, cancellationToken);
+                ? Task.FromResult(HttpClientRequestResultFactory<IotAgentBase>.CreateBadRequest(errorMessage!))
+                : InvokeGetIotAgentBase(iotAgentName, cancellationToken);
     }
 
     public Task<HttpClientRequestResult<bool>> CreateIotAgentRestClient(
@@ -274,7 +274,7 @@ public sealed partial class KepwareConfigurationClient
         }
 
         return response.HasMessage
-            ? new HttpClientRequestResult<bool>(response.StatusCode, response.HasData, response.Message!)
+            ? new HttpClientRequestResult<bool>(response.StatusCode, response.HasData, response.Message)
             : new HttpClientRequestResult<bool>(response.StatusCode, response.HasData);
     }
 
@@ -315,7 +315,7 @@ public sealed partial class KepwareConfigurationClient
             cancellationToken);
 
         if (response is { CommunicationSucceeded: true, HasData: true } &&
-            !response.Data!.AgentType.Equals(IotAgentType.RestClient))
+            !response.Data.AgentType.Equals(IotAgentType.RestClient))
         {
             return new HttpClientRequestResult<IotAgentRestClient?>(HttpStatusCode.NotFound, data: null, $"Retrieved iot agent '{iotAgentName}' is not a '{IotAgentType.RestClient.GetDescription()}'.");
         }
@@ -684,7 +684,7 @@ public sealed partial class KepwareConfigurationClient
             cancellationToken);
 
         if (response is { CommunicationSucceeded: true, HasData: true } &&
-            !response.Data!.AgentType.Equals(IotAgentType.MqttClient))
+            !response.Data.AgentType.Equals(IotAgentType.MqttClient))
         {
             return new HttpClientRequestResult<IotAgentMqttClient?>(HttpStatusCode.NotFound, data: null, $"Retrieved iot agent '{iotAgentName}' is not a '{IotAgentType.MqttClient.GetDescription()}'.");
         }
@@ -718,7 +718,7 @@ public sealed partial class KepwareConfigurationClient
             cancellationToken);
 
         if (response is { CommunicationSucceeded: true, HasData: true } &&
-            !response.Data!.AgentType.Equals(IotAgentType.RestServer))
+            !response.Data.AgentType.Equals(IotAgentType.RestServer))
         {
             return new HttpClientRequestResult<IotAgentRestServer?>(HttpStatusCode.NotFound, data: null, $"Retrieved iot agent '{iotAgentName}' is not a '{IotAgentType.RestServer.GetDescription()}'.");
         }

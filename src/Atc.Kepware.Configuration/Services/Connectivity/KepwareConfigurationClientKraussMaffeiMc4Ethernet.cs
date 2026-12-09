@@ -1,9 +1,9 @@
 // ReSharper disable CheckNamespace
 namespace Atc.Kepware.Configuration.Services;
 
-/// <summary>
+/// <content>
 /// KepwareConfigurationClient - Handles KraussMaffei MC4 Ethernet calls.
-/// </summary>
+/// </content>
 [SuppressMessage("Design", "MA0048:File name must match type name", Justification = "OK - By Design.")]
 public sealed partial class KepwareConfigurationClient
 {
@@ -18,7 +18,7 @@ public sealed partial class KepwareConfigurationClient
             cancellationToken);
 
         if (response is { CommunicationSucceeded: true, HasData: true } &&
-            !response.Data!.DeviceDriver.Equals(DriverType.KraussMaffeiMc4Ethernet.GetDescription(), StringComparison.Ordinal))
+            !response.Data.DeviceDriver.Equals(DriverType.KraussMaffeiMc4Ethernet.GetDescription(), StringComparison.Ordinal))
         {
             return new HttpClientRequestResult<KraussMaffeiMc4EthernetChannel?>(HttpStatusCode.NotFound, data: null, $"Retrieved channel '{channelName}' is not a '{DriverType.KraussMaffeiMc4Ethernet.GetDescription()}' channel.");
         }
@@ -39,7 +39,7 @@ public sealed partial class KepwareConfigurationClient
             cancellationToken);
 
         if (response is { CommunicationSucceeded: true, HasData: true } &&
-            !response.Data!.Driver.Equals(DriverType.KraussMaffeiMc4Ethernet.GetDescription(), StringComparison.Ordinal))
+            !response.Data.Driver.Equals(DriverType.KraussMaffeiMc4Ethernet.GetDescription(), StringComparison.Ordinal))
         {
             return new HttpClientRequestResult<KraussMaffeiMc4EthernetDevice?>(HttpStatusCode.NotFound, data: null, $"Retrieved device '{deviceName}' is not a '{DriverType.KraussMaffeiMc4Ethernet.GetDescription()}' device.");
         }

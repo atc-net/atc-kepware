@@ -1,9 +1,9 @@
 // ReSharper disable CheckNamespace
 namespace Atc.Kepware.Configuration.Services;
 
-/// <summary>
+/// <content>
 /// IKepwareConfigurationClient - Handles IEC 60870-5-104 Client calls.
-/// </summary>
+/// </content>
 [SuppressMessage("Design", "MA0048:File name must match type name", Justification = "OK - By Design")]
 public partial interface IKepwareConfigurationClient
 {

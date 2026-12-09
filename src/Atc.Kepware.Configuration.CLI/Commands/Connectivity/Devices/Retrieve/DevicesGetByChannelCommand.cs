@@ -38,7 +38,7 @@ public sealed class DevicesGetByChannelCommand : AsyncCommand<DevicesGetCommandS
             var result = await kepwareConfigurationClient.GetDevicesByChannelName(settings.ChannelName, cancellationToken);
             if (result is { CommunicationSucceeded: true, HasData: true })
             {
-                foreach (var deviceBase in result.Data!)
+                foreach (var deviceBase in result.Data)
                 {
                     logger.LogInformation($"{deviceBase.Name} - {deviceBase.Driver}");
                 }

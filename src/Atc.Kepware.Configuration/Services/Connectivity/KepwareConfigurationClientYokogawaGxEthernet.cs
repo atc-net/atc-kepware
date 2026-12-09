@@ -1,9 +1,9 @@
 // ReSharper disable CheckNamespace
 namespace Atc.Kepware.Configuration.Services;
 
-/// <summary>
+/// <content>
 /// KepwareConfigurationClient - Handles Yokogawa GX Ethernet calls.
-/// </summary>
+/// </content>
 [SuppressMessage("Design", "MA0048:File name must match type name", Justification = "OK - By Design.")]
 public sealed partial class KepwareConfigurationClient
 {
@@ -18,7 +18,7 @@ public sealed partial class KepwareConfigurationClient
             cancellationToken);
 
         if (response is { CommunicationSucceeded: true, HasData: true } &&
-            !response.Data!.DeviceDriver.Equals(DriverType.YokogawaGxEthernet.GetDescription(), StringComparison.Ordinal))
+            !response.Data.DeviceDriver.Equals(DriverType.YokogawaGxEthernet.GetDescription(), StringComparison.Ordinal))
         {
             return new HttpClientRequestResult<YokogawaGxEthernetChannel?>(HttpStatusCode.NotFound, data: null, $"Retrieved channel '{channelName}' is not a '{DriverType.YokogawaGxEthernet.GetDescription()}' channel.");
         }
@@ -39,7 +39,7 @@ public sealed partial class KepwareConfigurationClient
             cancellationToken);
 
         if (response is { CommunicationSucceeded: true, HasData: true } &&
-            !response.Data!.Driver.Equals(DriverType.YokogawaGxEthernet.GetDescription(), StringComparison.Ordinal))
+            !response.Data.Driver.Equals(DriverType.YokogawaGxEthernet.GetDescription(), StringComparison.Ordinal))
         {
             return new HttpClientRequestResult<YokogawaGxEthernetDevice?>(HttpStatusCode.NotFound, data: null, $"Retrieved device '{deviceName}' is not a '{DriverType.YokogawaGxEthernet.GetDescription()}' device.");
         }

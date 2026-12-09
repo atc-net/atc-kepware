@@ -43,7 +43,7 @@ public sealed class TagsGetCommand : AsyncCommand<TagsGetCommandSettings>
 
             if (result is { CommunicationSucceeded: true, HasData: true })
             {
-                OutputTagRoot(result.Data!);
+                OutputTagRoot(result.Data);
             }
             else
             {

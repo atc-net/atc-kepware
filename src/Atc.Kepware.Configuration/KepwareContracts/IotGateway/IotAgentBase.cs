@@ -42,8 +42,8 @@ internal class IotAgentBase : IIotAgentBase
                 Agent.Replace(" ", string.Empty, StringComparison.OrdinalIgnoreCase),
                 ignoreCase: true,
                 out var agentType)
-                ? agentType
-                : IotAgentType.None;
+                    ? agentType
+                    : IotAgentType.None;
         }
     }
 

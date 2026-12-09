@@ -32,7 +32,7 @@ public sealed class KepwareConfigurationClientConnectivityTests
 
         // Act
         var parameters = new object[] { channelName, deviceName, tagGroupNameOrTagName, tagGroupStructure, null };
-        var result = (bool?)methodInfo!.Invoke(client, parameters) ?? false;
+        var result = (bool?)methodInfo.Invoke(client, parameters) ?? false;
 
         // Assert
         Assert.Equal(expectedIsValid, result);

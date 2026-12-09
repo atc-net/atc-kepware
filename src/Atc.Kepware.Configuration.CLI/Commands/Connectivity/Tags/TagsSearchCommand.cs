@@ -43,12 +43,12 @@ public sealed class TagsSearchCommand : AsyncCommand<TagsSearchCommandSettings>
 
             if (result is { CommunicationSucceeded: true, HasData: true })
             {
-                foreach (var searchResult in result.Data!)
+                foreach (var searchResult in result.Data)
                 {
                     logger.LogInformation($"  {searchResult}");
                 }
 
-                logger.LogInformation($"Total hits: {result.Data!.Count}");
+                logger.LogInformation($"Total hits: {result.Data.Count}");
             }
             else
             {

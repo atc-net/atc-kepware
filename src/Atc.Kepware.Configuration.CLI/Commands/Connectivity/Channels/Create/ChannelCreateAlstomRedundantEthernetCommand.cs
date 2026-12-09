@@ -79,7 +79,7 @@ public sealed class ChannelCreateAlstomRedundantEthernetCommand : AsyncCommand<C
         if (settings.Description is not null &&
             settings.Description.IsSet)
         {
-            request.Description = settings.Description.Value!;
+            request.Description = settings.Description.Value;
         }
 
         if (settings.CaptureDiagnostics.HasValue)

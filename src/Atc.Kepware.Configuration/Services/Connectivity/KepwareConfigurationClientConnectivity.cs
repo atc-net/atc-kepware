@@ -2,9 +2,9 @@
 // ReSharper disable CheckNamespace
 namespace Atc.Kepware.Configuration.Services;
 
-/// <summary>
+/// <content>
 /// KepwareConfigurationClient - Handles connectivity calls.
-/// </summary>
+/// </content>
 [SuppressMessage("Usage", "CA2234:Pass system uri objects instead of strings", Justification = "OK")]
 [SuppressMessage("Design", "CA1031:Do not catch general exception types", Justification = "OK")]
 public sealed partial class KepwareConfigurationClient
@@ -43,7 +43,7 @@ public sealed partial class KepwareConfigurationClient
         }
 
         return response.HasMessage
-            ? new HttpClientRequestResult<bool>(response.StatusCode, response.HasData, response.Message!)
+            ? new HttpClientRequestResult<bool>(response.StatusCode, response.HasData, response.Message)
             : new HttpClientRequestResult<bool>(response.StatusCode, response.HasData);
     }
 
@@ -81,7 +81,7 @@ public sealed partial class KepwareConfigurationClient
         }
 
         return response.HasMessage
-            ? new HttpClientRequestResult<bool>(response.StatusCode, response.HasData, response.Message!)
+            ? new HttpClientRequestResult<bool>(response.StatusCode, response.HasData, response.Message)
             : new HttpClientRequestResult<bool>(response.StatusCode, response.HasData);
     }
 
@@ -126,7 +126,7 @@ public sealed partial class KepwareConfigurationClient
         }
 
         return response.HasMessage
-            ? new HttpClientRequestResult<bool>(response.StatusCode, response.HasData, response.Message!)
+            ? new HttpClientRequestResult<bool>(response.StatusCode, response.HasData, response.Message)
             : new HttpClientRequestResult<bool>(response.StatusCode, response.HasData);
     }
 
@@ -171,7 +171,7 @@ public sealed partial class KepwareConfigurationClient
         }
 
         return response.HasMessage
-            ? new HttpClientRequestResult<bool>(response.StatusCode, response.HasData, response.Message!)
+            ? new HttpClientRequestResult<bool>(response.StatusCode, response.HasData, response.Message)
             : new HttpClientRequestResult<bool>(response.StatusCode, response.HasData);
     }
 
@@ -259,9 +259,9 @@ public sealed partial class KepwareConfigurationClient
         if (tagResult.CommunicationSucceeded)
         {
             if (tagResult.HasData &&
-                tagResult.Data!.Any())
+                tagResult.Data.Any())
             {
-                foreach (var tag in tagResult.Data!.Adapt<List<Tag>>())
+                foreach (var tag in tagResult.Data.Adapt<List<Tag>>())
                 {
                     result.Tags.Add(tag);
                 }
@@ -269,9 +269,9 @@ public sealed partial class KepwareConfigurationClient
 
             var tagGroupResult = await GetTagGroupResultForPathTemplate(basePathTemplate, cancellationToken);
             if (tagGroupResult is { CommunicationSucceeded: true, HasData: true } &&
-                tagGroupResult.Data!.Any())
+                tagGroupResult.Data.Any())
             {
-                foreach (var kepwareTagGroup in tagGroupResult.Data!)
+                foreach (var kepwareTagGroup in tagGroupResult.Data)
                 {
                     var tagGroup = kepwareTagGroup.Adapt<TagGroup>();
 
@@ -418,8 +418,8 @@ public sealed partial class KepwareConfigurationClient
             tagGroupNameOrTagName: null,
             tagGroupStructure: null,
             out var errorMessage)
-            ? Task.FromResult(HttpClientRequestResultFactory<bool>.CreateBadRequest(errorMessage!))
-            : Delete($"{EndpointPathTemplateConstants.Channels}/{channelName}", cancellationToken);
+                ? Task.FromResult(HttpClientRequestResultFactory<bool>.CreateBadRequest(errorMessage!))
+                : Delete($"{EndpointPathTemplateConstants.Channels}/{channelName}", cancellationToken);
     }
 
     public Task<HttpClientRequestResult<bool>> DeleteDevice(
@@ -436,8 +436,8 @@ public sealed partial class KepwareConfigurationClient
             tagGroupNameOrTagName: null,
             tagGroupStructure: null,
             out var errorMessage)
-            ? Task.FromResult(HttpClientRequestResultFactory<bool>.CreateBadRequest(errorMessage!))
-            : Delete(GetBasePathTemplate(channelName, deviceName), cancellationToken);
+                ? Task.FromResult(HttpClientRequestResultFactory<bool>.CreateBadRequest(errorMessage!))
+                : Delete(GetBasePathTemplate(channelName, deviceName), cancellationToken);
     }
 
     public Task<HttpClientRequestResult<bool>> DeleteTag(
@@ -517,7 +517,7 @@ public sealed partial class KepwareConfigurationClient
         }
 
         // No actual devices, return early, nothing to adapt
-        if (response.Data!.Count == 0)
+        if (response.Data.Count == 0)
         {
             return new HttpClientRequestResult<IList<TDevice>?>([])
             {
@@ -611,13 +611,13 @@ public sealed partial class KepwareConfigurationClient
         if (!channelResult.CommunicationSucceeded || !channelResult.HasData)
         {
             return channelResult.HasException
-                ? new HttpClientRequestResult<IList<string>>(channelResult.Exception!)
+                ? new HttpClientRequestResult<IList<string>>(channelResult.Exception)
                 : new HttpClientRequestResult<IList<string>>(channelResult.StatusCode, []);
         }
 
         var searchResults = new List<string>();
 
-        foreach (var channelName in channelResult.Data!
+        foreach (var channelName in channelResult.Data
                      .Select(x => x.Name)
                      .OrderBy(x => x, StringComparer.OrdinalIgnoreCase))
         {
@@ -629,7 +629,7 @@ public sealed partial class KepwareConfigurationClient
                 var tagsResultForDevice = await GetTags(channelName, deviceName, maxDepth, cancellationToken);
                 if (tagsResultForDevice is { CommunicationSucceeded: true, HasData: true })
                 {
-                    SearchInTagRoot(searchResults, channelName, deviceName, query, tagsResultForDevice.Data!);
+                    SearchInTagRoot(searchResults, channelName, deviceName, query, tagsResultForDevice.Data);
                 }
             }
         }
@@ -647,20 +647,20 @@ public sealed partial class KepwareConfigurationClient
         if (!devicesResult.CommunicationSucceeded || !devicesResult.HasData)
         {
             return devicesResult.HasException
-                ? new HttpClientRequestResult<IList<string>>(devicesResult.Exception!)
+                ? new HttpClientRequestResult<IList<string>>(devicesResult.Exception)
                 : new HttpClientRequestResult<IList<string>>(devicesResult.StatusCode, []);
         }
 
         var searchResults = new List<string>();
 
-        foreach (var deviceName in devicesResult.Data!
+        foreach (var deviceName in devicesResult.Data
                      .Select(x => x.Name)
                      .OrderBy(x => x, StringComparer.OrdinalIgnoreCase))
         {
             var tagsResultForDevice = await GetTags(channelName, deviceName, maxDepth, cancellationToken);
             if (tagsResultForDevice is { CommunicationSucceeded: true, HasData: true })
             {
-                SearchInTagRoot(searchResults, channelName, deviceName, query, tagsResultForDevice.Data!);
+                SearchInTagRoot(searchResults, channelName, deviceName, query, tagsResultForDevice.Data);
             }
         }
 
@@ -678,12 +678,12 @@ public sealed partial class KepwareConfigurationClient
         if (!tagsResult.CommunicationSucceeded || !tagsResult.HasData)
         {
             return tagsResult.HasException
-                ? new HttpClientRequestResult<IList<string>>(tagsResult.Exception!)
+                ? new HttpClientRequestResult<IList<string>>(tagsResult.Exception)
                 : new HttpClientRequestResult<IList<string>>(tagsResult.StatusCode, []);
         }
 
         var searchResults = new List<string>();
-        SearchInTagRoot(searchResults, channelName, deviceName, query, tagsResult.Data!);
+        SearchInTagRoot(searchResults, channelName, deviceName, query, tagsResult.Data);
         return new HttpClientRequestResult<IList<string>>(searchResults);
     }
 
@@ -949,9 +949,9 @@ public sealed partial class KepwareConfigurationClient
             }
 
             if (tagResult.HasData &&
-                tagResult.Data!.Any())
+                tagResult.Data.Any())
             {
-                foreach (var tag in tagResult.Data!.Adapt<List<Tag>>())
+                foreach (var tag in tagResult.Data.Adapt<List<Tag>>())
                 {
                     tagGroup.Tags.Add(tag);
                 }
@@ -963,9 +963,9 @@ public sealed partial class KepwareConfigurationClient
             var tagGroupResult = await GetTagGroupResultForPathTemplate(tagGroupPathTemplate, cancellationToken);
 
             if (tagGroupResult is { CommunicationSucceeded: true, HasData: true } &&
-                tagGroupResult.Data!.Any())
+                tagGroupResult.Data.Any())
             {
-                foreach (var kepwareTagGroup in tagGroupResult.Data!)
+                foreach (var kepwareTagGroup in tagGroupResult.Data)
                 {
                     var subTagGroup = kepwareTagGroup.Adapt<TagGroup>();
 

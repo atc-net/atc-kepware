@@ -50,7 +50,7 @@ public sealed class IotAgentEnableCommand : AsyncCommand<IotAgentCommandBaseSett
                 return ConsoleExitStatusCodes.Success;
             }
 
-            if (iotAgentResult.Data!.Enabled)
+            if (iotAgentResult.Data.Enabled)
             {
                 logger.LogWarning("Iot Agent already enabled!");
                 return ConsoleExitStatusCodes.Success;
@@ -58,7 +58,7 @@ public sealed class IotAgentEnableCommand : AsyncCommand<IotAgentCommandBaseSett
 
             var result = await kepwareConfigurationClient.EnableIotAgent(
                 settings.Name,
-                iotAgentResult.Data!.ProjectId,
+                iotAgentResult.Data.ProjectId,
                 cancellationToken);
 
             if (result is { CommunicationSucceeded: false, Data: false })
