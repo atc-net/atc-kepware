@@ -5,6 +5,8 @@ public interface IIec61850MmsClientDevice : IDeviceBase
 {
     Iec61850MmsClientDeviceAutoConfigSourceType AutoConfigSource { get; set; }
 
+    string DeviceId { get; set; }
+
     string ConfigurationFile { get; set; }
 
     string SubNetwork { get; set; }

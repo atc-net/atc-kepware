@@ -4,6 +4,8 @@ public sealed class Iec61850MmsClientDevice : DeviceBase, IIec61850MmsClientDevi
 {
     public Iec61850MmsClientDeviceAutoConfigSourceType AutoConfigSource { get; set; }
 
+    public string DeviceId { get; set; } = string.Empty;
+
     public string ConfigurationFile { get; set; } = string.Empty;
 
     public string SubNetwork { get; set; } = string.Empty;
@@ -105,5 +107,5 @@ public sealed class Iec61850MmsClientDevice : DeviceBase, IIec61850MmsClientDevi
     public bool TagConstraintUs { get; set; }
 
     public override string ToString()
-        => $"{base.ToString()}, {nameof(AutoConfigSource)}: {AutoConfigSource}, {nameof(PollingLevel)}: {PollingLevel}, {nameof(OrCat)}: {OrCat}, {nameof(BufferSize)}: {BufferSize}, {nameof(PlaybackRateMs)}: {PlaybackRateMs}, {nameof(IntegrityPollRateMs)}: {IntegrityPollRateMs}";
+        => $"{base.ToString()}, {nameof(DeviceId)}: {DeviceId}, {nameof(AutoConfigSource)}: {AutoConfigSource}, {nameof(PollingLevel)}: {PollingLevel}, {nameof(OrCat)}: {OrCat}, {nameof(BufferSize)}: {BufferSize}, {nameof(PlaybackRateMs)}: {PlaybackRateMs}, {nameof(IntegrityPollRateMs)}: {IntegrityPollRateMs}";
 }

@@ -12,6 +12,10 @@ internal sealed class Iec61850MmsClientDeviceRequest : DeviceRequestBase, IIec61
     public Iec61850MmsClientDeviceAutoConfigSourceType AutoConfigSource { get; set; } = Iec61850MmsClientDeviceAutoConfigSourceType.Device;
 
     /// <inheritdoc />
+    [JsonPropertyName("servermain.DEVICE_ID_STRING")]
+    public string DeviceId { get; set; } = "0.0.0.0";
+
+    /// <inheritdoc />
     [MaxLength(260)]
     [JsonPropertyName("iec_61850_mms_client.DEVICE_CONFIGURATION_FILE")]
     public string ConfigurationFile { get; set; } = string.Empty;
@@ -227,5 +231,5 @@ internal sealed class Iec61850MmsClientDeviceRequest : DeviceRequestBase, IIec61
 
     /// <inheritdoc />
     public override string ToString()
-        => $"{base.ToString()}, {nameof(AutoConfigSource)}: {AutoConfigSource}, {nameof(PollingLevel)}: {PollingLevel}, {nameof(OrCat)}: {OrCat}, {nameof(BufferSize)}: {BufferSize}";
+        => $"{base.ToString()}, {nameof(DeviceId)}: {DeviceId}, {nameof(AutoConfigSource)}: {AutoConfigSource}, {nameof(PollingLevel)}: {PollingLevel}, {nameof(OrCat)}: {OrCat}, {nameof(BufferSize)}: {BufferSize}";
 }

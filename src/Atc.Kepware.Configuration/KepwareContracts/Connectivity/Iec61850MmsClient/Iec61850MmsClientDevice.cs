@@ -5,6 +5,9 @@ internal sealed class Iec61850MmsClientDevice : DeviceBase, IIec61850MmsClientDe
     [JsonPropertyName("iec_61850_mms_client.DEVICE_AUTO_CONFIG_SOURCE")]
     public Iec61850MmsClientDeviceAutoConfigSourceType AutoConfigSource { get; set; }
 
+    [JsonPropertyName("servermain.DEVICE_ID_STRING")]
+    public string DeviceId { get; set; } = string.Empty;
+
     [JsonPropertyName("iec_61850_mms_client.DEVICE_CONFIGURATION_FILE")]
     public string ConfigurationFile { get; set; } = string.Empty;
 
@@ -156,5 +159,5 @@ internal sealed class Iec61850MmsClientDevice : DeviceBase, IIec61850MmsClientDe
     public bool TagConstraintUs { get; set; }
 
     public override string ToString()
-        => $"{base.ToString()}, {nameof(AutoConfigSource)}: {AutoConfigSource}, {nameof(PollingLevel)}: {PollingLevel}, {nameof(OrCat)}: {OrCat}, {nameof(BufferSize)}: {BufferSize}";
+        => $"{base.ToString()}, {nameof(DeviceId)}: {DeviceId}, {nameof(AutoConfigSource)}: {AutoConfigSource}, {nameof(PollingLevel)}: {PollingLevel}, {nameof(OrCat)}: {OrCat}, {nameof(BufferSize)}: {BufferSize}";
 }

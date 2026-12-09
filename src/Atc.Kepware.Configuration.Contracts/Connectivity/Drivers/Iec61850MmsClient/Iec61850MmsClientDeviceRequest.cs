@@ -11,6 +11,9 @@ public sealed class Iec61850MmsClientDeviceRequest : DeviceRequestBase, IIec6185
     public Iec61850MmsClientDeviceAutoConfigSourceType AutoConfigSource { get; set; } = Iec61850MmsClientDeviceAutoConfigSourceType.Device;
 
     /// <inheritdoc />
+    public string DeviceId { get; set; } = "0.0.0.0";
+
+    /// <inheritdoc />
     [MaxLength(260)]
     public string ConfigurationFile { get; set; } = string.Empty;
 
@@ -176,5 +179,5 @@ public sealed class Iec61850MmsClientDeviceRequest : DeviceRequestBase, IIec6185
 
     /// <inheritdoc />
     public override string ToString()
-        => $"{base.ToString()}, {nameof(AutoConfigSource)}: {AutoConfigSource}, {nameof(PollingLevel)}: {PollingLevel}, {nameof(OrCat)}: {OrCat}, {nameof(BufferSize)}: {BufferSize}, {nameof(PlaybackRateMs)}: {PlaybackRateMs}, {nameof(IntegrityPollRateMs)}: {IntegrityPollRateMs}";
+        => $"{base.ToString()}, {nameof(DeviceId)}: {DeviceId}, {nameof(AutoConfigSource)}: {AutoConfigSource}, {nameof(PollingLevel)}: {PollingLevel}, {nameof(OrCat)}: {OrCat}, {nameof(BufferSize)}: {BufferSize}, {nameof(PlaybackRateMs)}: {PlaybackRateMs}, {nameof(IntegrityPollRateMs)}: {IntegrityPollRateMs}";
 }

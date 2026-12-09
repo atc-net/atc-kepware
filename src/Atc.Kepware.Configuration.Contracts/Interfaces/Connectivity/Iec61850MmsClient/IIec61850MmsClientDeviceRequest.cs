@@ -11,6 +11,11 @@ public interface IIec61850MmsClientDeviceRequest
     Iec61850MmsClientDeviceAutoConfigSourceType AutoConfigSource { get; set; }
 
     /// <summary>
+    /// Gets or sets the device ID: the IP address of the IEC 61850 MMS server (e.g., 192.168.1.1).
+    /// </summary>
+    string DeviceId { get; set; }
+
+    /// <summary>
     /// Specify the SCL file to import the configuration from.
     /// The selected file can have an .icd, .cid, or .scd extension.
     /// </summary>
