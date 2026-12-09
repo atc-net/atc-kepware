@@ -10,6 +10,7 @@ public static class CommandAppExtensions
         {
             config.SetApplicationName(Program.PackageId);
             config.SetApplicationVersion(Program.GetDisplayVersion());
+            config.UseStrictParsing();
 
             config.AddBranch("connectivity", ConfigureConnectivityCommands());
             config.AddBranch("iot-gateway", ConfigureIotGatewayCommands());
@@ -1309,7 +1310,7 @@ public static class CommandAppExtensions
         node
             .AddCommand<DeviceCreateSimaticTi505EthernetCommand>("simaticti505ethernet")
             .WithDescription("Creates a Simatic/TI 505 Ethernet device (if not exists).")
-            .WithExample("connectivity devices create simaticti505ethernet -s [server-url] --channel-name [channelName] --device-name [deviceName] --device-id [deviceId]");
+            .WithExample("connectivity devices create simaticti505ethernet -s [server-url] --channel-name [channelName] --device-name [deviceName]");
     }
 
     private static void ConfigureDeviceCreateMitsubishi(
@@ -1342,7 +1343,7 @@ public static class CommandAppExtensions
         node
             .AddCommand<DeviceCreateOmronNjEthernetCommand>("omronnjethernet")
             .WithDescription("Creates an Omron NJ Ethernet device (if not exists).")
-            .WithExample("connectivity devices create omronnjethernet -s [server-url] --channel-name [channelName] --device-name [deviceName] --device-id [deviceId]");
+            .WithExample("connectivity devices create omronnjethernet -s [server-url] --channel-name [channelName] --device-name [deviceName]");
     }
 
     private static void ConfigureDeviceCreateYokogawa(
@@ -1351,37 +1352,37 @@ public static class CommandAppExtensions
         node
             .AddCommand<DeviceCreateYokogawaCxEthernetCommand>("yokogawacxethernet")
             .WithDescription("Creates a Yokogawa CX Ethernet device (if not exists).")
-            .WithExample("connectivity devices create yokogawacxethernet -s [server-url] --channel-name [channelName] --device-name [deviceName] --device-id [deviceId]");
+            .WithExample("connectivity devices create yokogawacxethernet -s [server-url] --channel-name [channelName] --device-name [deviceName]");
 
         node
             .AddCommand<DeviceCreateYokogawaDarwinEthernetCommand>("yokogawadarwinethernet")
             .WithDescription("Creates a Yokogawa Darwin Ethernet device (if not exists).")
-            .WithExample("connectivity devices create yokogawadarwinethernet -s [server-url] --channel-name [channelName] --device-name [deviceName] --device-id [deviceId]");
+            .WithExample("connectivity devices create yokogawadarwinethernet -s [server-url] --channel-name [channelName] --device-name [deviceName]");
 
         node
             .AddCommand<DeviceCreateYokogawaDxEthernetCommand>("yokogawadxethernet")
             .WithDescription("Creates a Yokogawa DX Ethernet device (if not exists).")
-            .WithExample("connectivity devices create yokogawadxethernet -s [server-url] --channel-name [channelName] --device-name [deviceName] --device-id [deviceId]");
+            .WithExample("connectivity devices create yokogawadxethernet -s [server-url] --channel-name [channelName] --device-name [deviceName]");
 
         node
             .AddCommand<DeviceCreateYokogawaDxpEthernetCommand>("yokogawadxpethernet")
             .WithDescription("Creates a Yokogawa DXP Ethernet device (if not exists).")
-            .WithExample("connectivity devices create yokogawadxpethernet -s [server-url] --channel-name [channelName] --device-name [deviceName] --device-id [deviceId]");
+            .WithExample("connectivity devices create yokogawadxpethernet -s [server-url] --channel-name [channelName] --device-name [deviceName]");
 
         node
             .AddCommand<DeviceCreateYokogawaGxEthernetCommand>("yokogawagxethernet")
             .WithDescription("Creates a Yokogawa GX Ethernet device (if not exists).")
-            .WithExample("connectivity devices create yokogawagxethernet -s [server-url] --channel-name [channelName] --device-name [deviceName] --device-id [deviceId]");
+            .WithExample("connectivity devices create yokogawagxethernet -s [server-url] --channel-name [channelName] --device-name [deviceName]");
 
         node
             .AddCommand<DeviceCreateYokogawaMwEthernetCommand>("yokogawamwethernet")
             .WithDescription("Creates a Yokogawa MW Ethernet device (if not exists).")
-            .WithExample("connectivity devices create yokogawamwethernet -s [server-url] --channel-name [channelName] --device-name [deviceName] --device-id [deviceId]");
+            .WithExample("connectivity devices create yokogawamwethernet -s [server-url] --channel-name [channelName] --device-name [deviceName]");
 
         node
             .AddCommand<DeviceCreateYokogawaMxEthernetCommand>("yokogawamxethernet")
             .WithDescription("Creates a Yokogawa MX Ethernet device (if not exists).")
-            .WithExample("connectivity devices create yokogawamxethernet -s [server-url] --channel-name [channelName] --device-name [deviceName] --device-id [deviceId]");
+            .WithExample("connectivity devices create yokogawamxethernet -s [server-url] --channel-name [channelName] --device-name [deviceName]");
     }
 
     private static void ConfigureDeviceCreateHoneywell(
@@ -1443,7 +1444,7 @@ public static class CommandAppExtensions
         node
             .AddCommand<DeviceCreateSnmpCommand>("snmp")
             .WithDescription("Creates an SNMP device (if not exists).")
-            .WithExample("connectivity devices create snmp -s [server-url] --channel-name [channelName] --device-name [deviceName] --device-id [deviceId]");
+            .WithExample("connectivity devices create snmp -s [server-url] --channel-name [channelName] --device-name [deviceName]");
     }
 
     private static void ConfigureDeviceCreateOpcStandards(
@@ -1632,10 +1633,10 @@ public static class CommandAppExtensions
             node
                 .AddCommand<TagsSearchCommand>("search")
                 .WithDescription("Search tags")
-                .WithExample("connectivity tags search -s [server-url] --search MyTag")
-                .WithExample("connectivity tags search -s [server-url] --search *Tag")
-                .WithExample("connectivity tags search -s [server-url] --search My*")
-                .WithExample("connectivity tags search -s [server-url] --search *yt*");
+                .WithExample("connectivity tags search -s [server-url] --query MyTag")
+                .WithExample("connectivity tags search -s [server-url] --query *Tag")
+                .WithExample("connectivity tags search -s [server-url] --query My*")
+                .WithExample("connectivity tags search -s [server-url] --query *yt*");
         };
 
     private static void ConfigureTagCreateCommands(
@@ -1840,7 +1841,7 @@ public static class CommandAppExtensions
             restServer
                 .AddCommand<IotAgentCreateRestServerCommand>("create")
                 .WithDescription("Create a rest-server iot agent (if not exists).")
-                .WithExample("iot-gateway iot-agent rest-server create -s [server-url] --name [iotAgentName] --url [url]");
+                .WithExample("iot-gateway iot-agent rest-server create -s [server-url] --name [iotAgentName] --port [port]");
 
             restServer
                 .AddCommand<IotAgentGetRestServerCommand>("get")
@@ -1865,7 +1866,7 @@ public static class CommandAppExtensions
             restServer
                 .AddCommand<IotAgentUpdateRestServerCommand>("update")
                 .WithDescription("Update a rest-server iot agent (if exists).")
-                .WithExample("iot-gateway iot-agent rest-server update -s [server-url] --name [iotAgentName] --url [url]");
+                .WithExample("iot-gateway iot-agent rest-server update -s [server-url] --name [iotAgentName] --port [port]");
 
             restServer
                 .AddCommand<IotAgentDeleteRestServerCommand>("delete")
