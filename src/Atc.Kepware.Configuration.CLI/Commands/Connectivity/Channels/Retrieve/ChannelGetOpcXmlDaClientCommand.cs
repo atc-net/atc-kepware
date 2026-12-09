@@ -28,8 +28,6 @@ public sealed class ChannelGetOpcXmlDaClientCommand : AsyncCommand<ChannelGetCom
         ChannelGetCommandSettings settings,
         CancellationToken cancellationToken)
     {
-        ConsoleHelper.WriteHeader();
-
         try
         {
             kepwareConfigurationClient.SetConnectionInformation(

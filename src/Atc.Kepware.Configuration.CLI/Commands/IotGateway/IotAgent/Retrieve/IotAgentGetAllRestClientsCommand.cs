@@ -28,8 +28,6 @@ public sealed class IotAgentGetAllRestClientsCommand : AsyncCommand<KepwareBaseC
         KepwareBaseCommandSettings settings,
         CancellationToken cancellationToken)
     {
-        ConsoleHelper.WriteHeader();
-
         try
         {
             kepwareConfigurationClient.SetConnectionInformation(

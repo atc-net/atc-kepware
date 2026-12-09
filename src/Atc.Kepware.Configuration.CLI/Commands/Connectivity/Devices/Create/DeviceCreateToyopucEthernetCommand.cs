@@ -28,8 +28,6 @@ public sealed class DeviceCreateToyopucEthernetCommand : AsyncCommand<DeviceCrea
         DeviceCreateToyopucEthernetCommandSettings settings,
         CancellationToken cancellationToken)
     {
-        ConsoleHelper.WriteHeader();
-
         try
         {
             kepwareConfigurationClient.SetConnectionInformation(

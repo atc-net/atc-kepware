@@ -28,8 +28,6 @@ public sealed class ChannelGetHoneywellHc900EthernetCommand : AsyncCommand<Chann
         ChannelGetCommandSettings settings,
         CancellationToken cancellationToken)
     {
-        ConsoleHelper.WriteHeader();
-
         try
         {
             kepwareConfigurationClient.SetConnectionInformation(

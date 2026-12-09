@@ -28,8 +28,6 @@ public sealed class DeviceGetYokogawaDarwinEthernetCommand : AsyncCommand<Channe
         ChannelAndDeviceCommandBaseSettings settings,
         CancellationToken cancellationToken)
     {
-        ConsoleHelper.WriteHeader();
-
         try
         {
             kepwareConfigurationClient.SetConnectionInformation(

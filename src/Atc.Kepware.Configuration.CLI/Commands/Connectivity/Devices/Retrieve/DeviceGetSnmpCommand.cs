@@ -28,8 +28,6 @@ public sealed class DeviceGetSnmpCommand : AsyncCommand<ChannelAndDeviceCommandB
         ChannelAndDeviceCommandBaseSettings settings,
         CancellationToken cancellationToken)
     {
-        ConsoleHelper.WriteHeader();
-
         try
         {
             kepwareConfigurationClient.SetConnectionInformation(

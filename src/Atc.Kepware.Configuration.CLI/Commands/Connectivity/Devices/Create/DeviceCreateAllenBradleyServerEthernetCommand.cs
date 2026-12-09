@@ -28,8 +28,6 @@ public sealed class DeviceCreateAllenBradleyServerEthernetCommand : AsyncCommand
         DeviceCreateAllenBradleyServerEthernetCommandSettings settings,
         CancellationToken cancellationToken)
     {
-        ConsoleHelper.WriteHeader();
-
         try
         {
             kepwareConfigurationClient.SetConnectionInformation(

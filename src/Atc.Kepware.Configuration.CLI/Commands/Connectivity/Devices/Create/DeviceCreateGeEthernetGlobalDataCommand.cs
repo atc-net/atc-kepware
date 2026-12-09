@@ -28,8 +28,6 @@ public sealed class DeviceCreateGeEthernetGlobalDataCommand : AsyncCommand<Devic
         DeviceCreateGeEthernetGlobalDataCommandSettings settings,
         CancellationToken cancellationToken)
     {
-        ConsoleHelper.WriteHeader();
-
         try
         {
             kepwareConfigurationClient.SetConnectionInformation(

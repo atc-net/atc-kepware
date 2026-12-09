@@ -28,8 +28,6 @@ public sealed class DeviceCreateThermoWestronicsEthernetCommand : AsyncCommand<D
         DeviceCreateThermoWestronicsEthernetCommandSettings settings,
         CancellationToken cancellationToken)
     {
-        ConsoleHelper.WriteHeader();
-
         try
         {
             kepwareConfigurationClient.SetConnectionInformation(

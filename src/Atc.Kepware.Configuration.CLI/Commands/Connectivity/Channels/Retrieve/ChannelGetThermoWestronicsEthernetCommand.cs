@@ -28,8 +28,6 @@ public sealed class ChannelGetThermoWestronicsEthernetCommand : AsyncCommand<Cha
         ChannelGetCommandSettings settings,
         CancellationToken cancellationToken)
     {
-        ConsoleHelper.WriteHeader();
-
         try
         {
             kepwareConfigurationClient.SetConnectionInformation(

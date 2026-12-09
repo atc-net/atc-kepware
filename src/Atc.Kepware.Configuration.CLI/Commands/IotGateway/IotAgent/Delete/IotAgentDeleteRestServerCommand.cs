@@ -28,8 +28,6 @@ public sealed class IotAgentDeleteRestServerCommand : AsyncCommand<IotAgentComma
         IotAgentCommandBaseSettings settings,
         CancellationToken cancellationToken)
     {
-        ConsoleHelper.WriteHeader();
-
         try
         {
             kepwareConfigurationClient.SetConnectionInformation(

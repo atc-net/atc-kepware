@@ -28,8 +28,6 @@ public sealed class DeviceCreateWagoEthernetCommand : AsyncCommand<DeviceCreateW
         DeviceCreateWagoEthernetCommandSettings settings,
         CancellationToken cancellationToken)
     {
-        ConsoleHelper.WriteHeader();
-
         try
         {
             kepwareConfigurationClient.SetConnectionInformation(

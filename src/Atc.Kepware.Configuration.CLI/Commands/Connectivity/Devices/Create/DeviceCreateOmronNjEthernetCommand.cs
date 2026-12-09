@@ -28,8 +28,6 @@ public sealed class DeviceCreateOmronNjEthernetCommand : AsyncCommand<DeviceCrea
         DeviceCreateOmronNjEthernetCommandSettings settings,
         CancellationToken cancellationToken)
     {
-        ConsoleHelper.WriteHeader();
-
         try
         {
             kepwareConfigurationClient.SetConnectionInformation(

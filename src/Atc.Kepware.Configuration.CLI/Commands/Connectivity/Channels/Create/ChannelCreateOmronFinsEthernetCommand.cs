@@ -28,8 +28,6 @@ public sealed class ChannelCreateOmronFinsEthernetCommand : AsyncCommand<Channel
         ChannelCreateOmronFinsEthernetCommandSettings settings,
         CancellationToken cancellationToken)
     {
-        ConsoleHelper.WriteHeader();
-
         try
         {
             kepwareConfigurationClient.SetConnectionInformation(

@@ -28,8 +28,6 @@ public sealed class DeviceCreateYaskawaMpSeriesEthernetCommand : AsyncCommand<De
         DeviceCreateYaskawaMpSeriesEthernetCommandSettings settings,
         CancellationToken cancellationToken)
     {
-        ConsoleHelper.WriteHeader();
-
         try
         {
             kepwareConfigurationClient.SetConnectionInformation(

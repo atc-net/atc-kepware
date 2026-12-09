@@ -28,8 +28,6 @@ public sealed class TagsDeleteTagGroupCommand : AsyncCommand<TagGroupDeleteComma
         TagGroupDeleteCommandSettings settings,
         CancellationToken cancellationToken)
     {
-        ConsoleHelper.WriteHeader();
-
         try
         {
             kepwareConfigurationClient.SetConnectionInformation(

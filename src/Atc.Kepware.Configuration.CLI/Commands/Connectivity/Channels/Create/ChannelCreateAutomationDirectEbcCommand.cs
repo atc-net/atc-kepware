@@ -28,8 +28,6 @@ public sealed class ChannelCreateAutomationDirectEbcCommand : AsyncCommand<Chann
         ChannelCreateAutomationDirectEbcCommandSettings settings,
         CancellationToken cancellationToken)
     {
-        ConsoleHelper.WriteHeader();
-
         try
         {
             kepwareConfigurationClient.SetConnectionInformation(

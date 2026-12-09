@@ -28,8 +28,6 @@ public sealed class DeviceCreateYokogawaMwEthernetCommand : AsyncCommand<DeviceC
         DeviceCreateYokogawaMwEthernetCommandSettings settings,
         CancellationToken cancellationToken)
     {
-        ConsoleHelper.WriteHeader();
-
         try
         {
             kepwareConfigurationClient.SetConnectionInformation(

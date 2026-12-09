@@ -28,8 +28,6 @@ public sealed class ChannelCreateToshibaEthernetCommand : AsyncCommand<ChannelCr
         ChannelCreateToshibaEthernetCommandSettings settings,
         CancellationToken cancellationToken)
     {
-        ConsoleHelper.WriteHeader();
-
         try
         {
             kepwareConfigurationClient.SetConnectionInformation(

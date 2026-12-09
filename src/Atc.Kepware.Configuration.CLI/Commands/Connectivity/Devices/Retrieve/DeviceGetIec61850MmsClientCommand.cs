@@ -28,8 +28,6 @@ public sealed class DeviceGetIec61850MmsClientCommand : AsyncCommand<ChannelAndD
         ChannelAndDeviceCommandBaseSettings settings,
         CancellationToken cancellationToken)
     {
-        ConsoleHelper.WriteHeader();
-
         try
         {
             kepwareConfigurationClient.SetConnectionInformation(

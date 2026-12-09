@@ -28,8 +28,6 @@ public sealed class DeviceCreateMtConnectClientCommand : AsyncCommand<DeviceCrea
         DeviceCreateMtConnectClientCommandSettings settings,
         CancellationToken cancellationToken)
     {
-        ConsoleHelper.WriteHeader();
-
         try
         {
             kepwareConfigurationClient.SetConnectionInformation(

@@ -28,8 +28,6 @@ public sealed class ChannelCreateMitsubishiEthernetCommand : AsyncCommand<Channe
         ChannelCreateMitsubishiEthernetCommandSettings settings,
         CancellationToken cancellationToken)
     {
-        ConsoleHelper.WriteHeader();
-
         try
         {
             kepwareConfigurationClient.SetConnectionInformation(

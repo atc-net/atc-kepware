@@ -28,8 +28,6 @@ public sealed class DeviceDeleteCommand : AsyncCommand<DeviceDeleteCommandSettin
         DeviceDeleteCommandSettings settings,
         CancellationToken cancellationToken)
     {
-        ConsoleHelper.WriteHeader();
-
         try
         {
             kepwareConfigurationClient.SetConnectionInformation(

@@ -28,8 +28,6 @@ public sealed class MetersGetFisherRocPlusEthernetCommand : AsyncCommand<MeterCo
         MeterCommandBaseSettings settings,
         CancellationToken cancellationToken)
     {
-        ConsoleHelper.WriteHeader();
-
         try
         {
             kepwareConfigurationClient.SetConnectionInformation(

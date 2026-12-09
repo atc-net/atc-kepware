@@ -28,8 +28,6 @@ public sealed class ChannelCreateAllenBradleyControlLogixServerEthernetCommand :
         ChannelCreateAllenBradleyControlLogixServerEthernetCommandSettings settings,
         CancellationToken cancellationToken)
     {
-        ConsoleHelper.WriteHeader();
-
         try
         {
             kepwareConfigurationClient.SetConnectionInformation(

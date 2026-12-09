@@ -28,8 +28,6 @@ public sealed class ChannelCreateSiemensS7PlusEthernetCommand : AsyncCommand<Cha
         ChannelCreateSiemensS7PlusEthernetCommandSettings settings,
         CancellationToken cancellationToken)
     {
-        ConsoleHelper.WriteHeader();
-
         try
         {
             kepwareConfigurationClient.SetConnectionInformation(

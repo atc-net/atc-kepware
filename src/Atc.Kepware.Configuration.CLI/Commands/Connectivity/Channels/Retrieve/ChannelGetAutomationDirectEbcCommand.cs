@@ -28,8 +28,6 @@ public sealed class ChannelGetAutomationDirectEbcCommand : AsyncCommand<ChannelG
         ChannelGetCommandSettings settings,
         CancellationToken cancellationToken)
     {
-        ConsoleHelper.WriteHeader();
-
         try
         {
             kepwareConfigurationClient.SetConnectionInformation(

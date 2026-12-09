@@ -28,8 +28,6 @@ public sealed class ChannelCreateAllenBradleyMicro800EthernetCommand : AsyncComm
         ChannelCreateAllenBradleyMicro800EthernetCommandSettings settings,
         CancellationToken cancellationToken)
     {
-        ConsoleHelper.WriteHeader();
-
         try
         {
             kepwareConfigurationClient.SetConnectionInformation(

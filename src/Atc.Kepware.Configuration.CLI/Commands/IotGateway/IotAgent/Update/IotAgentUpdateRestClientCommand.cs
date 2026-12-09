@@ -29,8 +29,6 @@ public sealed class IotAgentUpdateRestClientCommand : AsyncCommand<IotAgentUpdat
         IotAgentUpdateRestClientCommandSettings settings,
         CancellationToken cancellationToken)
     {
-        ConsoleHelper.WriteHeader();
-
         try
         {
             kepwareConfigurationClient.SetConnectionInformation(

@@ -28,8 +28,6 @@ public sealed class ChannelCreateAromatEthernetCommand : AsyncCommand<ChannelCre
         ChannelCreateAromatEthernetCommandSettings settings,
         CancellationToken cancellationToken)
     {
-        ConsoleHelper.WriteHeader();
-
         try
         {
             kepwareConfigurationClient.SetConnectionInformation(

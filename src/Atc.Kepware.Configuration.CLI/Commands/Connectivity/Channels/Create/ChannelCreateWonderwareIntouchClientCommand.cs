@@ -28,8 +28,6 @@ public sealed class ChannelCreateWonderwareIntouchClientCommand : AsyncCommand<C
         ChannelCreateWonderwareIntouchClientCommandSettings settings,
         CancellationToken cancellationToken)
     {
-        ConsoleHelper.WriteHeader();
-
         try
         {
             kepwareConfigurationClient.SetConnectionInformation(

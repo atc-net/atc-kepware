@@ -28,8 +28,6 @@ public sealed class ChannelGetSimaticTi505EthernetCommand : AsyncCommand<Channel
         ChannelGetCommandSettings settings,
         CancellationToken cancellationToken)
     {
-        ConsoleHelper.WriteHeader();
-
         try
         {
             kepwareConfigurationClient.SetConnectionInformation(

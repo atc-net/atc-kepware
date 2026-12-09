@@ -28,8 +28,6 @@ public sealed class DeviceGetSiemensS7PlusEthernetCommand : AsyncCommand<Channel
         ChannelAndDeviceCommandBaseSettings settings,
         CancellationToken cancellationToken)
     {
-        ConsoleHelper.WriteHeader();
-
         try
         {
             kepwareConfigurationClient.SetConnectionInformation(

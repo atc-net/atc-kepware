@@ -28,8 +28,6 @@ public sealed class DeviceGetBristolBsapIpCommand : AsyncCommand<ChannelAndDevic
         ChannelAndDeviceCommandBaseSettings settings,
         CancellationToken cancellationToken)
     {
-        ConsoleHelper.WriteHeader();
-
         try
         {
             kepwareConfigurationClient.SetConnectionInformation(

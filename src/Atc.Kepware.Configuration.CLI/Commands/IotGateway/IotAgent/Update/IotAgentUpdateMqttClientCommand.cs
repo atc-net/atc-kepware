@@ -29,8 +29,6 @@ public sealed class IotAgentUpdateMqttClientCommand : AsyncCommand<IotAgentUpdat
         IotAgentUpdateMqttClientCommandSettings settings,
         CancellationToken cancellationToken)
     {
-        ConsoleHelper.WriteHeader();
-
         try
         {
             kepwareConfigurationClient.SetConnectionInformation(

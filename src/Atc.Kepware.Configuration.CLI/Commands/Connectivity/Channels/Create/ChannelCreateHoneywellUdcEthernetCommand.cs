@@ -28,8 +28,6 @@ public sealed class ChannelCreateHoneywellUdcEthernetCommand : AsyncCommand<Chan
         ChannelCreateHoneywellUdcEthernetCommandSettings settings,
         CancellationToken cancellationToken)
     {
-        ConsoleHelper.WriteHeader();
-
         try
         {
             kepwareConfigurationClient.SetConnectionInformation(

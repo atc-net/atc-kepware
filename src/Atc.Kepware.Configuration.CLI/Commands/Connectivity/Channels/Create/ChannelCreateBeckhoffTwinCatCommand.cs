@@ -28,8 +28,6 @@ public sealed class ChannelCreateBeckhoffTwinCatCommand : AsyncCommand<ChannelCr
         ChannelCreateBeckhoffTwinCatCommandSettings settings,
         CancellationToken cancellationToken)
     {
-        ConsoleHelper.WriteHeader();
-
         try
         {
             kepwareConfigurationClient.SetConnectionInformation(

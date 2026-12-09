@@ -28,8 +28,6 @@ public sealed class MetersGetOmniFlowComputerCommand : AsyncCommand<MeterCommand
         MeterCommandBaseSettings settings,
         CancellationToken cancellationToken)
     {
-        ConsoleHelper.WriteHeader();
-
         try
         {
             kepwareConfigurationClient.SetConnectionInformation(

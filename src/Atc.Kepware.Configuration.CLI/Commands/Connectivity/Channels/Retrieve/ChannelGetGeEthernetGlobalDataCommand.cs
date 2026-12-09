@@ -28,8 +28,6 @@ public sealed class ChannelGetGeEthernetGlobalDataCommand : AsyncCommand<Channel
         ChannelGetCommandSettings settings,
         CancellationToken cancellationToken)
     {
-        ConsoleHelper.WriteHeader();
-
         try
         {
             kepwareConfigurationClient.SetConnectionInformation(

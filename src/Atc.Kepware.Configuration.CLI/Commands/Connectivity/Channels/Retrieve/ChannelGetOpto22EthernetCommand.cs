@@ -28,8 +28,6 @@ public sealed class ChannelGetOpto22EthernetCommand : AsyncCommand<ChannelGetCom
         ChannelGetCommandSettings settings,
         CancellationToken cancellationToken)
     {
-        ConsoleHelper.WriteHeader();
-
         try
         {
             kepwareConfigurationClient.SetConnectionInformation(

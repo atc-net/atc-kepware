@@ -28,8 +28,6 @@ public sealed class DeviceCreateCodesysCommand : AsyncCommand<DeviceCreateCodesy
         DeviceCreateCodesysCommandSettings settings,
         CancellationToken cancellationToken)
     {
-        ConsoleHelper.WriteHeader();
-
         try
         {
             kepwareConfigurationClient.SetConnectionInformation(

@@ -28,8 +28,6 @@ public sealed class TagsSearchCommand : AsyncCommand<TagsSearchCommandSettings>
         TagsSearchCommandSettings settings,
         CancellationToken cancellationToken)
     {
-        ConsoleHelper.WriteHeader();
-
         try
         {
             kepwareConfigurationClient.SetConnectionInformation(

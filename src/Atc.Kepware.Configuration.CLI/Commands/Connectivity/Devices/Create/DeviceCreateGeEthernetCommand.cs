@@ -28,8 +28,6 @@ public sealed class DeviceCreateGeEthernetCommand : AsyncCommand<DeviceCreateGeE
         DeviceCreateGeEthernetCommandSettings settings,
         CancellationToken cancellationToken)
     {
-        ConsoleHelper.WriteHeader();
-
         try
         {
             kepwareConfigurationClient.SetConnectionInformation(

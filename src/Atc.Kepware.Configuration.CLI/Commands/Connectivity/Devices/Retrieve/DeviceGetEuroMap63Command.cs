@@ -28,8 +28,6 @@ public sealed class DeviceGetEuroMap63Command : AsyncCommand<ChannelAndDeviceCom
         ChannelAndDeviceCommandBaseSettings settings,
         CancellationToken cancellationToken)
     {
-        ConsoleHelper.WriteHeader();
-
         try
         {
             kepwareConfigurationClient.SetConnectionInformation(
