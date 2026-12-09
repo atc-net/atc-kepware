@@ -463,11 +463,11 @@ Manage channels, devices, tags, and meters:
 # List all channels
 atc-kepware-configuration connectivity channels get all -s https://localhost:57412/config/v1/
 
-# Get a specific Simulator channel
-atc-kepware-configuration connectivity channels get simulator -s <server-url> --name MyChannel
+# Get a specific Modbus TCP/IP Ethernet channel
+atc-kepware-configuration connectivity channels get modbustcpipethernet -s <server-url> --name MyChannel
 
 # Create an OPC UA Client channel
-atc-kepware-configuration connectivity channels create opcuaclient -s <server-url> --name MyOpcUa --description "OPC UA Channel"
+atc-kepware-configuration connectivity channels create opcuaclient -s <server-url> --name MyOpcUa --endpoint-url opc.tcp://localhost:49320 --description "OPC UA Channel"
 
 # List devices for a channel
 atc-kepware-configuration connectivity devices get all -s <server-url> --channel-name MyChannel
@@ -485,6 +485,7 @@ atc-kepware-configuration connectivity tags create tag -s <server-url> \
     --name MyTag \
     --address R0001 \
     --data-type Word \
+    --client-access ReadWrite \
     --scan-rate 1000
 
 # Get meters for a flow computer meter group
