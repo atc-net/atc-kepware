@@ -1,5 +1,33 @@
 # Changelog
 
+## [2.4.0](https://github.com/atc-net/atc-kepware/compare/v2.3.2...v2.4.0) (2026-12-09)
+
+
+### New features
+
+* add a device ID to GE Ethernet devices ([196444f](https://github.com/atc-net/atc-kepware/commit/196444f6a83f583ef57ef8a9efa57701e4ddf4ef))
+* add a device ID to the Omron NJ, TI 505, SNMP and Yokogawa Ethernet devices ([616effc](https://github.com/atc-net/atc-kepware/commit/616effc320d2c078f4bbc39b7a398a5e850727ca))
+* **cli:** show the ATC startup banner and check NuGet for a newer version ([1f835ce](https://github.com/atc-net/atc-kepware/commit/1f835cea85caa6f70477757f660622a60fc9f307))
+
+
+### Upgrades
+
+* **deps:** update Atc, Atc.Console.Spectre and Atc.Analyzer to the newest versions ([16c25a3](https://github.com/atc-net/atc-kepware/commit/16c25a33838cffc6ed732f4242d368d158b9ee31))
+* **deps:** update Atc.Console.Spectre to the newest version ([5c54853](https://github.com/atc-net/atc-kepware/commit/5c54853a34e7cb7922580867853ebb51d2c0aa90))
+* **deps:** update the packages with known vulnerabilities ([383152f](https://github.com/atc-net/atc-kepware/commit/383152fc0d8c0f4df9883a769dbb57967f4a626e))
+
+
+### Bug fixes
+
+* **cli:** correct the README examples that fail to parse ([18718ee](https://github.com/atc-net/atc-kepware/commit/18718ee15056754220b80dd08f0bff94dc769ed5))
+* **cli:** exit with code 1 for invalid arguments ([a1a48d1](https://github.com/atc-net/atc-kepware/commit/a1a48d166c4854d17415fcf31e345a4618a0339d))
+* **cli:** name the option in validation errors ([d294e51](https://github.com/atc-net/atc-kepware/commit/d294e51a1ed6b34d2026e9726e592cf36d7c48b8))
+* **cli:** print the version for -v and --version ([1b2311b](https://github.com/atc-net/atc-kepware/commit/1b2311b5732a9bdd6859b697e6e5a7eef12f71b8))
+* **cli:** refuse options a command does not have ([7e99212](https://github.com/atc-net/atc-kepware/commit/7e9921245cd78014d1689c39227a399500348af9))
+* **cli:** register "get all" for channels and devices under "get" ([272a36b](https://github.com/atc-net/atc-kepware/commit/272a36b725e2492d6a6bea0f740ef440a242841a))
+* **cli:** search every channel when tags search has no --channel-name ([af47f93](https://github.com/atc-net/atc-kepware/commit/af47f935150dc730b90aa1370a2de210bfb38c2a))
+* send the device ID of IEC 61850 MMS Client devices ([703b897](https://github.com/atc-net/atc-kepware/commit/703b8979024820d693f9c3e00855e6cff4e01f12))
+
 ## [2.3.2](https://github.com/atc-net/atc-kepware/compare/v2.3.1...v2.3.2) (2026-03-06)
 
 
