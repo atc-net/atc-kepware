@@ -8,6 +8,7 @@ global using Atc.Kepware.Configuration.CLI.Commands.Settings.Connectivity;
 global using Atc.Kepware.Configuration.CLI.Commands.Settings.Connectivity.Channels.Create;
 global using Atc.Kepware.Configuration.CLI.Commands.Settings.Connectivity.Devices.Create;
 global using Atc.Kepware.Configuration.CLI.Commands.Settings.Connectivity.Devices.Retrieve;
+global using Atc.Kepware.Configuration.CLI.Commands.Settings.Connectivity.Tags;
 global using Atc.Kepware.Configuration.CLI.Commands.Settings.IotGateway;
 global using Atc.Kepware.Configuration.CLI.Commands.Settings.IotGateway.IotAgent.Create;
 global using Atc.Kepware.Configuration.CLI.Commands.Settings.IotGateway.IotItem.Update;
