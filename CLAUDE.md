@@ -33,7 +33,7 @@ The solution contains five projects:
 - **Atc.Kepware.Configuration** - Main library with `KepwareConfigurationClient` for REST API interactions
 - **Atc.Kepware.Configuration.Contracts** - Shared contracts/DTOs used by both library and consumers
 - **Atc.Kepware.Configuration.CLI** - CLI tool published as `atc-kepware-configuration` .NET global tool
-- **Atc.Kepware.Configuration.Tests** - Unit tests using xUnit v3, FluentAssertions, AutoFixture, NSubstitute
+- **Atc.Kepware.Configuration.Tests** - Unit tests using xUnit v3, AwesomeAssertions, AutoFixture, NSubstitute
 - **Atc.Kepware.Sample** - Sample console application demonstrating library usage
 
 All projects target .NET 10.
@@ -120,7 +120,7 @@ Uses release-please for automatic version management. Version is defined in `Dir
 
 Tests use:
 - xUnit v3 with Microsoft.Testing.Platform
-- FluentAssertions for assertions
+- AwesomeAssertions for assertions
 - AutoFixture with xUnit3 integration for test data
 - NSubstitute for mocking
 - Atc.Test and Atc.XUnit utilities
