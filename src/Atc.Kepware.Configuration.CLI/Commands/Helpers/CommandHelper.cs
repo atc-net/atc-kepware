@@ -3,7 +3,11 @@ namespace Atc.Kepware.Configuration.CLI.Commands.Helpers;
 public static class CommandHelper
 {
     public static string GetIotItemInternalNameFromServerTag(string serverTag)
-        => serverTag.TrimExtended().Replace('.', '_');
+    {
+        ArgumentNullException.ThrowIfNull(serverTag);
+
+        return serverTag.TrimExtended().Replace('.', '_');
+    }
 
     public static string TransformHttpHeaders(
         IDictionary<string, string> httpHeaders)
