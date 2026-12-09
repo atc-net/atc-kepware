@@ -28,8 +28,6 @@ public sealed class ChannelCreateEuroMap63Command : AsyncCommand<ChannelCreateCo
         ChannelCreateCommandBaseSettings settings,
         CancellationToken cancellationToken)
     {
-        ConsoleHelper.WriteHeader();
-
         try
         {
             kepwareConfigurationClient.SetConnectionInformation(

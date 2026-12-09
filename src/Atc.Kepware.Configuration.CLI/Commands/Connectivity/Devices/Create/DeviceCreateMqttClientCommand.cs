@@ -28,8 +28,6 @@ public sealed class DeviceCreateMqttClientCommand : AsyncCommand<DeviceCreateMqt
         DeviceCreateMqttClientCommandSettings settings,
         CancellationToken cancellationToken)
     {
-        ConsoleHelper.WriteHeader();
-
         try
         {
             kepwareConfigurationClient.SetConnectionInformation(

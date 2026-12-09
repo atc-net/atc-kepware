@@ -28,8 +28,6 @@ public sealed class DeviceCreateAutomationDirectEcomCommand : AsyncCommand<Devic
         DeviceCreateAutomationDirectEcomCommandSettings settings,
         CancellationToken cancellationToken)
     {
-        ConsoleHelper.WriteHeader();
-
         try
         {
             kepwareConfigurationClient.SetConnectionInformation(

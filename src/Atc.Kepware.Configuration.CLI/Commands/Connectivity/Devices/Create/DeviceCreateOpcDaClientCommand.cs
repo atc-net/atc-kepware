@@ -28,8 +28,6 @@ public sealed class DeviceCreateOpcDaClientCommand : AsyncCommand<DeviceCreateOp
         DeviceCreateOpcDaClientCommandSettings settings,
         CancellationToken cancellationToken)
     {
-        ConsoleHelper.WriteHeader();
-
         try
         {
             kepwareConfigurationClient.SetConnectionInformation(

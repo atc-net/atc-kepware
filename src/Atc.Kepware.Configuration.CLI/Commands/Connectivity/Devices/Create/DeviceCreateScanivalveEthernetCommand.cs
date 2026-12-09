@@ -28,8 +28,6 @@ public sealed class DeviceCreateScanivalveEthernetCommand : AsyncCommand<DeviceC
         DeviceCreateScanivalveEthernetCommandSettings settings,
         CancellationToken cancellationToken)
     {
-        ConsoleHelper.WriteHeader();
-
         try
         {
             kepwareConfigurationClient.SetConnectionInformation(

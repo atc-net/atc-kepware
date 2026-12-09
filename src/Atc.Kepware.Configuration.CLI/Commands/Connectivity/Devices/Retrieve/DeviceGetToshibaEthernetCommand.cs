@@ -28,8 +28,6 @@ public sealed class DeviceGetToshibaEthernetCommand : AsyncCommand<ChannelAndDev
         ChannelAndDeviceCommandBaseSettings settings,
         CancellationToken cancellationToken)
     {
-        ConsoleHelper.WriteHeader();
-
         try
         {
             kepwareConfigurationClient.SetConnectionInformation(

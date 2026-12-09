@@ -28,8 +28,6 @@ public sealed class DeviceCreateSimaticTi505EthernetCommand : AsyncCommand<Devic
         DeviceCreateSimaticTi505EthernetCommandSettings settings,
         CancellationToken cancellationToken)
     {
-        ConsoleHelper.WriteHeader();
-
         try
         {
             kepwareConfigurationClient.SetConnectionInformation(

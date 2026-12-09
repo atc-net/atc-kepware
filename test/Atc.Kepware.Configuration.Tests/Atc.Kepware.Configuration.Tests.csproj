@@ -11,6 +11,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\..\src\Atc.Kepware.Configuration\Atc.Kepware.Configuration.csproj" />
+    <ProjectReference Include="..\..\src\Atc.Kepware.Configuration.CLI\Atc.Kepware.Configuration.CLI.csproj" />
   </ItemGroup>
 
 </Project>

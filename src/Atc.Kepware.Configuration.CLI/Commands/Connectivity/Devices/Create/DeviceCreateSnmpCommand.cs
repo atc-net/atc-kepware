@@ -28,8 +28,6 @@ public sealed class DeviceCreateSnmpCommand : AsyncCommand<DeviceCreateSnmpComma
         DeviceCreateSnmpCommandSettings settings,
         CancellationToken cancellationToken)
     {
-        ConsoleHelper.WriteHeader();
-
         try
         {
             kepwareConfigurationClient.SetConnectionInformation(

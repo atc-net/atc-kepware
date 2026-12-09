@@ -28,8 +28,6 @@ public sealed class ChannelCreateTorqueToolEthernetCommand : AsyncCommand<Channe
         ChannelCreateCommandBaseSettings settings,
         CancellationToken cancellationToken)
     {
-        ConsoleHelper.WriteHeader();
-
         try
         {
             kepwareConfigurationClient.SetConnectionInformation(

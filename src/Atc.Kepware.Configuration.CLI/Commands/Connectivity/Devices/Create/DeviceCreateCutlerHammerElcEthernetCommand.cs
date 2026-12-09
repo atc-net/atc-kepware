@@ -28,8 +28,6 @@ public sealed class DeviceCreateCutlerHammerElcEthernetCommand : AsyncCommand<De
         DeviceCreateCutlerHammerElcEthernetCommandSettings settings,
         CancellationToken cancellationToken)
     {
-        ConsoleHelper.WriteHeader();
-
         try
         {
             kepwareConfigurationClient.SetConnectionInformation(

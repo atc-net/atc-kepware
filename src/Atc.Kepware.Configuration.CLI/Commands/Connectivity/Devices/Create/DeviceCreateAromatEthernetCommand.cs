@@ -28,8 +28,6 @@ public sealed class DeviceCreateAromatEthernetCommand : AsyncCommand<DeviceCreat
         DeviceCreateAromatEthernetCommandSettings settings,
         CancellationToken cancellationToken)
     {
-        ConsoleHelper.WriteHeader();
-
         try
         {
             kepwareConfigurationClient.SetConnectionInformation(

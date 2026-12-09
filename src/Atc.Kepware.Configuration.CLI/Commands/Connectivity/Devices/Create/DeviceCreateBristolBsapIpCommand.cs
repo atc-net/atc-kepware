@@ -28,8 +28,6 @@ public sealed class DeviceCreateBristolBsapIpCommand : AsyncCommand<DeviceCreate
         DeviceCreateBristolBsapIpCommandSettings settings,
         CancellationToken cancellationToken)
     {
-        ConsoleHelper.WriteHeader();
-
         try
         {
             kepwareConfigurationClient.SetConnectionInformation(

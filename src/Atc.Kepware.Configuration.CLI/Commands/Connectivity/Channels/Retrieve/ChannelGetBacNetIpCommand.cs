@@ -28,8 +28,6 @@ public sealed class ChannelGetBacNetIpCommand : AsyncCommand<ChannelGetCommandSe
         ChannelGetCommandSettings settings,
         CancellationToken cancellationToken)
     {
-        ConsoleHelper.WriteHeader();
-
         try
         {
             kepwareConfigurationClient.SetConnectionInformation(

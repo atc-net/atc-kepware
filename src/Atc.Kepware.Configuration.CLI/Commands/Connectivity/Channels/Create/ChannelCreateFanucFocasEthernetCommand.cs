@@ -28,8 +28,6 @@ public sealed class ChannelCreateFanucFocasEthernetCommand : AsyncCommand<Channe
         ChannelCreateFanucFocasEthernetCommandSettings settings,
         CancellationToken cancellationToken)
     {
-        ConsoleHelper.WriteHeader();
-
         try
         {
             kepwareConfigurationClient.SetConnectionInformation(

@@ -28,8 +28,6 @@ public sealed class ChannelCreateMqttClientCommand : AsyncCommand<ChannelCreateM
         ChannelCreateMqttClientCommandSettings settings,
         CancellationToken cancellationToken)
     {
-        ConsoleHelper.WriteHeader();
-
         try
         {
             kepwareConfigurationClient.SetConnectionInformation(

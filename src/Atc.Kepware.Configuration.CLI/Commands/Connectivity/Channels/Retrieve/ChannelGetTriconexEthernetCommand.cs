@@ -28,8 +28,6 @@ public sealed class ChannelGetTriconexEthernetCommand : AsyncCommand<ChannelGetC
         ChannelGetCommandSettings settings,
         CancellationToken cancellationToken)
     {
-        ConsoleHelper.WriteHeader();
-
         try
         {
             kepwareConfigurationClient.SetConnectionInformation(

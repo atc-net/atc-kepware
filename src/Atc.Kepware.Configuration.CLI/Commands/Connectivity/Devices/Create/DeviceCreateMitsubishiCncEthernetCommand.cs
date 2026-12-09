@@ -28,8 +28,6 @@ public sealed class DeviceCreateMitsubishiCncEthernetCommand : AsyncCommand<Devi
         DeviceCreateMitsubishiCncEthernetCommandSettings settings,
         CancellationToken cancellationToken)
     {
-        ConsoleHelper.WriteHeader();
-
         try
         {
             kepwareConfigurationClient.SetConnectionInformation(

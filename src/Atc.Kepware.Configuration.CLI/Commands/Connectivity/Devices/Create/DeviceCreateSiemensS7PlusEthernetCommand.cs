@@ -28,8 +28,6 @@ public sealed class DeviceCreateSiemensS7PlusEthernetCommand : AsyncCommand<Devi
         DeviceCreateSiemensS7PlusEthernetCommandSettings settings,
         CancellationToken cancellationToken)
     {
-        ConsoleHelper.WriteHeader();
-
         try
         {
             kepwareConfigurationClient.SetConnectionInformation(

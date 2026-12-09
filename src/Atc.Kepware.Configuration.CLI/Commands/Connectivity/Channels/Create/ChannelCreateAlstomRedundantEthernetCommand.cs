@@ -28,8 +28,6 @@ public sealed class ChannelCreateAlstomRedundantEthernetCommand : AsyncCommand<C
         ChannelCreateAlstomRedundantEthernetCommandSettings settings,
         CancellationToken cancellationToken)
     {
-        ConsoleHelper.WriteHeader();
-
         try
         {
             kepwareConfigurationClient.SetConnectionInformation(

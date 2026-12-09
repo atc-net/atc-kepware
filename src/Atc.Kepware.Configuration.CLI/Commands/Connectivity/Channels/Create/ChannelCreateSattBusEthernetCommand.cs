@@ -28,8 +28,6 @@ public sealed class ChannelCreateSattBusEthernetCommand : AsyncCommand<ChannelCr
         ChannelCreateSattBusEthernetCommandSettings settings,
         CancellationToken cancellationToken)
     {
-        ConsoleHelper.WriteHeader();
-
         try
         {
             kepwareConfigurationClient.SetConnectionInformation(

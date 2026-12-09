@@ -28,8 +28,6 @@ public sealed class ChannelGetModbusTcpIpEthernetCommand : AsyncCommand<ChannelG
         ChannelGetCommandSettings settings,
         CancellationToken cancellationToken)
     {
-        ConsoleHelper.WriteHeader();
-
         try
         {
             kepwareConfigurationClient.SetConnectionInformation(

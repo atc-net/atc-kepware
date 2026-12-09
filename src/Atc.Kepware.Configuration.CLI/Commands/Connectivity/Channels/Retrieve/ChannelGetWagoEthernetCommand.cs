@@ -28,8 +28,6 @@ public sealed class ChannelGetWagoEthernetCommand : AsyncCommand<ChannelGetComma
         ChannelGetCommandSettings settings,
         CancellationToken cancellationToken)
     {
-        ConsoleHelper.WriteHeader();
-
         try
         {
             kepwareConfigurationClient.SetConnectionInformation(

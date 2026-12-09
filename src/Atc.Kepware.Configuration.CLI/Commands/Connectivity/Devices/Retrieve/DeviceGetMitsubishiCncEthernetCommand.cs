@@ -28,8 +28,6 @@ public sealed class DeviceGetMitsubishiCncEthernetCommand : AsyncCommand<Channel
         ChannelAndDeviceCommandBaseSettings settings,
         CancellationToken cancellationToken)
     {
-        ConsoleHelper.WriteHeader();
-
         try
         {
             kepwareConfigurationClient.SetConnectionInformation(

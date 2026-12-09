@@ -28,8 +28,6 @@ public sealed class ChannelGetAutomationDirectProductivitySeriesEthernetCommand 
         ChannelGetCommandSettings settings,
         CancellationToken cancellationToken)
     {
-        ConsoleHelper.WriteHeader();
-
         try
         {
             kepwareConfigurationClient.SetConnectionInformation(

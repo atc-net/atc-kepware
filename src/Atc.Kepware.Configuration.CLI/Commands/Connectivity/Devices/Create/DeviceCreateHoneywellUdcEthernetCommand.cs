@@ -28,8 +28,6 @@ public sealed class DeviceCreateHoneywellUdcEthernetCommand : AsyncCommand<Devic
         DeviceCreateHoneywellUdcEthernetCommandSettings settings,
         CancellationToken cancellationToken)
     {
-        ConsoleHelper.WriteHeader();
-
         try
         {
             kepwareConfigurationClient.SetConnectionInformation(

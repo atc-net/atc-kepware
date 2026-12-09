@@ -28,8 +28,6 @@ public sealed class DeviceCreateOpcUaClientCommand : AsyncCommand<DeviceCreateCo
         DeviceCreateCommandBaseSettings settings,
         CancellationToken cancellationToken)
     {
-        ConsoleHelper.WriteHeader();
-
         try
         {
             kepwareConfigurationClient.SetConnectionInformation(

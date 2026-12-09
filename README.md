@@ -29,6 +29,7 @@ Atc.Kepware is a .NET library and CLI tool for configuring Kepware servers via R
   - [Commands](#commands)
     - [Connectivity Commands](#connectivity-commands)
     - [IoT Gateway Commands](#iot-gateway-commands)
+  - [⚙️ Environment Variables](#️-environment-variables)
 - [Sample](#sample)
 - [Requirements](#requirements)
 - [How to contribute](#how-to-contribute)
@@ -535,6 +536,20 @@ atc-kepware-configuration --help
 atc-kepware-configuration connectivity --help
 atc-kepware-configuration connectivity channels create opcuaclient --help
 ```
+
+## ⚙️ Environment Variables
+
+| Variable | Description |
+|----------|-------------|
+| `ATC_KEPWARE_CONFIGURATION_NO_UPDATE_CHECK=1` | Disable the NuGet update check on startup |
+
+In a terminal, the tool starts with the ATC banner and checks nuget.org for a newer version, for at most 2 seconds.
+When there is one, it shows the `dotnet tool update -g atc-kepware-configuration` command.
+The update check is not run when no command is given or for `--help`.
+
+The banner and the update check are skipped when the output is redirected (a pipe, a CI log, a script) and
+for `--version`, so standard output holds only the result. The update check is also
+suppressed in CI environments (`CI` set to `true` or `1`).
 
 # Sample
 

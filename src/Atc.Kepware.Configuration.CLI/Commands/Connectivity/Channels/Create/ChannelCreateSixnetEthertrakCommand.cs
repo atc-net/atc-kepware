@@ -28,8 +28,6 @@ public sealed class ChannelCreateSixnetEthertrakCommand : AsyncCommand<ChannelCr
         ChannelCreateSixnetEthertrakCommandSettings settings,
         CancellationToken cancellationToken)
     {
-        ConsoleHelper.WriteHeader();
-
         try
         {
             kepwareConfigurationClient.SetConnectionInformation(

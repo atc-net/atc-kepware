@@ -28,8 +28,6 @@ public sealed class MeterCreateAbbTotalflowCommand : AsyncCommand<MeterCreateCom
         MeterCreateCommandBaseSettings settings,
         CancellationToken cancellationToken)
     {
-        ConsoleHelper.WriteHeader();
-
         try
         {
             kepwareConfigurationClient.SetConnectionInformation(

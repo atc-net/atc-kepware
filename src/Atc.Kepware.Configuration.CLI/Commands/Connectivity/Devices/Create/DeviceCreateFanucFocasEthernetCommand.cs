@@ -28,8 +28,6 @@ public sealed class DeviceCreateFanucFocasEthernetCommand : AsyncCommand<DeviceC
         DeviceCreateFanucFocasEthernetCommandSettings settings,
         CancellationToken cancellationToken)
     {
-        ConsoleHelper.WriteHeader();
-
         try
         {
             kepwareConfigurationClient.SetConnectionInformation(

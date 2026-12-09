@@ -28,8 +28,6 @@ public sealed class IotItemDeleteCommand : AsyncCommand<IotItemGetCommandSetting
         IotItemGetCommandSettings settings,
         CancellationToken cancellationToken)
     {
-        ConsoleHelper.WriteHeader();
-
         try
         {
             kepwareConfigurationClient.SetConnectionInformation(

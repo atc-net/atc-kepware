@@ -30,8 +30,6 @@ public sealed class RestClientIotItemUpdateCommand : AsyncCommand<IotItemUpdateC
         IotItemUpdateCommandSettings settings,
         CancellationToken cancellationToken)
     {
-        ConsoleHelper.WriteHeader();
-
         try
         {
             kepwareConfigurationClient.SetConnectionInformation(

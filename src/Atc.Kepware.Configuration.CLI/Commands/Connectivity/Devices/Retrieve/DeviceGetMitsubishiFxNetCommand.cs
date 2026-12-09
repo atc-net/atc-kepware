@@ -28,8 +28,6 @@ public sealed class DeviceGetMitsubishiFxNetCommand : AsyncCommand<ChannelAndDev
         ChannelAndDeviceCommandBaseSettings settings,
         CancellationToken cancellationToken)
     {
-        ConsoleHelper.WriteHeader();
-
         try
         {
             kepwareConfigurationClient.SetConnectionInformation(

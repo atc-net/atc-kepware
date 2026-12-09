@@ -28,8 +28,6 @@ public sealed class ChannelCreateGeEthernetCommand : AsyncCommand<ChannelCreateG
         ChannelCreateGeEthernetCommandSettings settings,
         CancellationToken cancellationToken)
     {
-        ConsoleHelper.WriteHeader();
-
         try
         {
             kepwareConfigurationClient.SetConnectionInformation(

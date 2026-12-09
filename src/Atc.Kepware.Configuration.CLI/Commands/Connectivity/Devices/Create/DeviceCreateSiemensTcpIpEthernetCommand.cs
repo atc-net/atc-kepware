@@ -28,8 +28,6 @@ public sealed class DeviceCreateSiemensTcpIpEthernetCommand : AsyncCommand<Devic
         DeviceCreateSiemensTcpIpEthernetCommandSettings settings,
         CancellationToken cancellationToken)
     {
-        ConsoleHelper.WriteHeader();
-
         try
         {
             kepwareConfigurationClient.SetConnectionInformation(

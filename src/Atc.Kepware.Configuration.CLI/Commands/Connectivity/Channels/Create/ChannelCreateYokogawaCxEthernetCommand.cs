@@ -28,8 +28,6 @@ public sealed class ChannelCreateYokogawaCxEthernetCommand : AsyncCommand<Channe
         ChannelCreateYokogawaCxEthernetCommandSettings settings,
         CancellationToken cancellationToken)
     {
-        ConsoleHelper.WriteHeader();
-
         try
         {
             kepwareConfigurationClient.SetConnectionInformation(

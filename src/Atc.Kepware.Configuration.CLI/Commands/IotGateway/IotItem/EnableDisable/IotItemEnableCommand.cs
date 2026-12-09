@@ -29,8 +29,6 @@ public sealed class IotItemEnableCommand : AsyncCommand<IotItemGetCommandSetting
         IotItemGetCommandSettings settings,
         CancellationToken cancellationToken)
     {
-        ConsoleHelper.WriteHeader();
-
         try
         {
             kepwareConfigurationClient.SetConnectionInformation(

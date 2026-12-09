@@ -28,8 +28,6 @@ public sealed class DeviceCreateModbusTcpIpEthernetCommand : AsyncCommand<Device
         DeviceCreateModbusTcpIpEthernetCommandSettings settings,
         CancellationToken cancellationToken)
     {
-        ConsoleHelper.WriteHeader();
-
         try
         {
             kepwareConfigurationClient.SetConnectionInformation(

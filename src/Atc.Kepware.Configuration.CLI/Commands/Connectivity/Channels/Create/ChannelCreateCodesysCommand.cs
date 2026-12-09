@@ -28,8 +28,6 @@ public sealed class ChannelCreateCodesysCommand : AsyncCommand<ChannelCreateCode
         ChannelCreateCodesysCommandSettings settings,
         CancellationToken cancellationToken)
     {
-        ConsoleHelper.WriteHeader();
-
         try
         {
             kepwareConfigurationClient.SetConnectionInformation(

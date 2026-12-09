@@ -28,8 +28,6 @@ public sealed class DeviceCreateTorqueToolEthernetCommand : AsyncCommand<DeviceC
         DeviceCreateTorqueToolEthernetCommandSettings settings,
         CancellationToken cancellationToken)
     {
-        ConsoleHelper.WriteHeader();
-
         try
         {
             kepwareConfigurationClient.SetConnectionInformation(

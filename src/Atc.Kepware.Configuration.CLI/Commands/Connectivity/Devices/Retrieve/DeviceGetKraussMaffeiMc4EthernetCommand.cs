@@ -28,8 +28,6 @@ public sealed class DeviceGetKraussMaffeiMc4EthernetCommand : AsyncCommand<Chann
         ChannelAndDeviceCommandBaseSettings settings,
         CancellationToken cancellationToken)
     {
-        ConsoleHelper.WriteHeader();
-
         try
         {
             kepwareConfigurationClient.SetConnectionInformation(

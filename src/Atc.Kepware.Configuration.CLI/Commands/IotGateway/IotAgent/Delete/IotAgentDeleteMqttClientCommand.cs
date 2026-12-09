@@ -28,8 +28,6 @@ public sealed class IotAgentDeleteMqttClientCommand : AsyncCommand<IotAgentComma
         IotAgentCommandBaseSettings settings,
         CancellationToken cancellationToken)
     {
-        ConsoleHelper.WriteHeader();
-
         try
         {
             kepwareConfigurationClient.SetConnectionInformation(
