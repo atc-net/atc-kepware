@@ -11,6 +11,11 @@ public interface IGeEthernetDeviceRequest : IDeviceRequestBase
     GeEthernetModel Model { get; set; }
 
     /// <summary>
+    /// Gets or sets the device ID: the IP address of the PLC (e.g., 192.168.1.1).
+    /// </summary>
+    string DeviceId { get; set; }
+
+    /// <summary>
     /// Gets or sets the TCP/IP port number to communicate with on the target device.
     /// </summary>
     /// <remarks>

@@ -9,6 +9,9 @@ public class GeEthernetDevice : DeviceBase, IGeEthernetDevice
     public GeEthernetModel Model { get; set; } = GeEthernetModel.PacSystems;
 
     /// <inheritdoc />
+    public string DeviceId { get; set; } = string.Empty;
+
+    /// <inheritdoc />
     public int PortNumber { get; set; }
 
     /// <inheritdoc />

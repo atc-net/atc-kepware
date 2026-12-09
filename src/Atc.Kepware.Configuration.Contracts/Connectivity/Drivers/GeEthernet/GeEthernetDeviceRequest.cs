@@ -17,6 +17,10 @@ public class GeEthernetDeviceRequest : DeviceRequestBase, IGeEthernetDeviceReque
     public GeEthernetModel Model { get; set; } = GeEthernetModel.PacSystems;
 
     /// <inheritdoc />
+    [Required]
+    public string DeviceId { get; set; } = string.Empty;
+
+    /// <inheritdoc />
     [Range(0, 65535)]
     public int PortNumber { get; set; } = 18245;
 
