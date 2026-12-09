@@ -79,6 +79,16 @@ public static class Program
             OptOutEnvironmentVariable = NoUpdateCheckVariable,
         };
 
+    /// <summary>
+    /// The version of the running tool as users see it: the informational version without its <c>+</c> metadata,
+    /// e.g. <c>2.3.2</c>. The banner and <c>-v</c> / <c>--version</c> show it.
+    /// </summary>
+    /// <returns>The version.</returns>
+    public static string GetDisplayVersion()
+        => typeof(Program).Assembly
+            .GetCustomAttribute<AssemblyInformationalVersionAttribute>()
+            ?.InformationalVersion.Split('+')[0] ?? "dev";
+
     private static Task WriteStartupHeaderAsync(string[] args)
     {
         System.Console.OutputEncoding = Encoding.UTF8;
@@ -89,11 +99,6 @@ public static class Program
         // for a development build, in CI (CI=true) or when ATC_KEPWARE_CONFIGURATION_NO_UPDATE_CHECK is set.
         return CliUpdateCheckHelper.CheckForUpdatesAsync(args, CreateUpdateCheckOptions());
     }
-
-    private static string GetDisplayVersion()
-        => typeof(Program).Assembly
-            .GetCustomAttribute<AssemblyInformationalVersionAttribute>()
-            ?.InformationalVersion.Split('+')[0] ?? "dev";
 
     private static string[] SetHelpArgumentIfNeeded(string[] args)
         => args.Length == 0
