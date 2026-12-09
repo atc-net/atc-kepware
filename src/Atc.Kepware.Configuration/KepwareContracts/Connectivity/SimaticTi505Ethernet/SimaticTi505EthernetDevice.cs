@@ -8,6 +8,9 @@ internal sealed class SimaticTi505EthernetDevice : DeviceBase, ISimaticTi505Ethe
     [JsonPropertyName("servermain.DEVICE_MODEL")]
     public SimaticTi505EthernetDeviceModelType Model { get; set; } = SimaticTi505EthernetDeviceModelType.Model505Cp2572;
 
+    [JsonPropertyName("servermain.DEVICE_ID_STRING")]
+    public string DeviceId { get; set; } = string.Empty;
+
     [JsonPropertyName("simatic505_ethernet.DEVICE_IP_PROTOCOL")]
     public SimaticTi505EthernetIpProtocol IpProtocol { get; set; } = SimaticTi505EthernetIpProtocol.Udp;
 
@@ -33,5 +36,5 @@ internal sealed class SimaticTi505EthernetDevice : DeviceBase, ISimaticTi505Ethe
     public SimaticTi505EthernetBitOrder BitOrderVKWxWyStw { get; set; } = SimaticTi505EthernetBitOrder.Bit01IsLsb;
 
     public override string ToString()
-        => $"{base.ToString()}, {nameof(IpProtocol)}: {IpProtocol}, {nameof(PortNumber)}: {PortNumber}, {nameof(RequestSize)}: {RequestSize}, {nameof(Protocol)}: {Protocol}, {nameof(Ti565)}: {Ti565}, {nameof(BitAddressing)}: {BitAddressing}, {nameof(BitOrderForLoopsAndAlarms)}: {BitOrderForLoopsAndAlarms}, {nameof(BitOrderVKWxWyStw)}: {BitOrderVKWxWyStw}";
+        => $"{base.ToString()}, {nameof(DeviceId)}: {DeviceId}, {nameof(IpProtocol)}: {IpProtocol}, {nameof(PortNumber)}: {PortNumber}, {nameof(RequestSize)}: {RequestSize}, {nameof(Protocol)}: {Protocol}, {nameof(Ti565)}: {Ti565}, {nameof(BitAddressing)}: {BitAddressing}, {nameof(BitOrderForLoopsAndAlarms)}: {BitOrderForLoopsAndAlarms}, {nameof(BitOrderVKWxWyStw)}: {BitOrderVKWxWyStw}";
 }

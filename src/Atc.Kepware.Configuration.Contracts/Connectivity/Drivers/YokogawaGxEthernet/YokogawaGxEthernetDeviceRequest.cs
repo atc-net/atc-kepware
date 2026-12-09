@@ -17,6 +17,10 @@ public class YokogawaGxEthernetDeviceRequest : DeviceRequestBase, IYokogawaGxEth
     public YokogawaGxEthernetModel Model { get; set; } = YokogawaGxEthernetModel.Gx;
 
     /// <inheritdoc />
+    [Required]
+    public string DeviceId { get; set; } = string.Empty;
+
+    /// <inheritdoc />
     public bool As1SecurityOption { get; set; }
 
     /// <inheritdoc />

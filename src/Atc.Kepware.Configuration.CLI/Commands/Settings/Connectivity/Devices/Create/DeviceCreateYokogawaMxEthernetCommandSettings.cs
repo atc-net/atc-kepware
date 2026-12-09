@@ -2,6 +2,10 @@ namespace Atc.Kepware.Configuration.CLI.Commands.Settings.Connectivity.Devices.C
 
 public class DeviceCreateYokogawaMxEthernetCommandSettings : DeviceCreateCommandBaseSettings
 {
+    [CommandOption("--device-id <DEVICE-ID>")]
+    [Description("Device ID (IP address of the device, e.g., 192.168.1.1)")]
+    public string DeviceId { get; init; } = string.Empty;
+
     [CommandOption("--model")]
     [Description("Device model")]
     [DefaultValue(YokogawaMxEthernetModel.Mx100)]
@@ -26,4 +30,20 @@ public class DeviceCreateYokogawaMxEthernetCommandSettings : DeviceCreateCommand
     [Description("Date format for the return string")]
     [DefaultValue(YokogawaMxEthernetDateFormat.MmDdYy)]
     public YokogawaMxEthernetDateFormat DateFormat { get; init; } = YokogawaMxEthernetDateFormat.MmDdYy;
+
+    public override ValidationResult Validate()
+    {
+        var validationResult = base.Validate();
+        if (!validationResult.Successful)
+        {
+            return validationResult;
+        }
+
+        if (string.IsNullOrEmpty(DeviceId))
+        {
+            return ValidationResult.Error("--device-id is required.");
+        }
+
+        return ValidationResult.Success();
+    }
 }

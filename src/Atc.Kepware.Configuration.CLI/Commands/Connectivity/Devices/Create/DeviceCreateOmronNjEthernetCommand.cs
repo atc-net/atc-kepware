@@ -83,6 +83,7 @@ public sealed class DeviceCreateOmronNjEthernetCommand : AsyncCommand<DeviceCrea
                 : string.Empty,
 
             // Omron NJ Ethernet Specific Settings
+            DeviceId = settings.DeviceId,
             Model = settings.Model,
             Port = settings.Port,
             ConnectionSize = settings.ConnectionSize,

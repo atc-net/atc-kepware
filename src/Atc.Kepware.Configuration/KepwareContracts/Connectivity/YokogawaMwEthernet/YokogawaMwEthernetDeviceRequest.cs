@@ -13,6 +13,10 @@ internal sealed class YokogawaMwEthernetDeviceRequest : DeviceRequestBase, IYoko
     [JsonPropertyName("servermain.DEVICE_MODEL")]
     public YokogawaMwEthernetModel Model { get; set; } = YokogawaMwEthernetModel.Mw100;
 
+    [Required]
+    [JsonPropertyName("servermain.DEVICE_ID_STRING")]
+    public string DeviceId { get; set; } = string.Empty;
+
     [JsonPropertyName("yokogawa_mw.DEVICE_DATA_HANDLING")]
     public YokogawaMwEthernetDataHandling DataHandling { get; set; } = YokogawaMwEthernetDataHandling.None;
 
@@ -41,5 +45,5 @@ internal sealed class YokogawaMwEthernetDeviceRequest : DeviceRequestBase, IYoko
     public string Password { get; set; } = string.Empty;
 
     public override string ToString()
-        => $"{base.ToString()}, {nameof(Model)}: {Model}, {nameof(DataHandling)}: {DataHandling}, {nameof(StartMath)}: {StartMath}, {nameof(StartMeasuring)}: {StartMeasuring}, {nameof(DateAndTime)}: {DateAndTime}, {nameof(DateFormat)}: {DateFormat}, {nameof(SetClock)}: {SetClock}, {nameof(TagDatabaseSource)}: {TagDatabaseSource}, {nameof(Username)}: {Username}";
+        => $"{base.ToString()}, {nameof(DeviceId)}: {DeviceId}, {nameof(Model)}: {Model}, {nameof(DataHandling)}: {DataHandling}, {nameof(StartMath)}: {StartMath}, {nameof(StartMeasuring)}: {StartMeasuring}, {nameof(DateAndTime)}: {DateAndTime}, {nameof(DateFormat)}: {DateFormat}, {nameof(SetClock)}: {SetClock}, {nameof(TagDatabaseSource)}: {TagDatabaseSource}, {nameof(Username)}: {Username}";
 }

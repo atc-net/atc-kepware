@@ -83,6 +83,7 @@ public sealed class DeviceCreateYokogawaDarwinEthernetCommand : AsyncCommand<Dev
                 : string.Empty,
 
             // Yokogawa Darwin Ethernet Specific Settings
+            DeviceId = settings.DeviceId,
             Model = settings.Model,
             DataHandling = settings.DataHandling,
             PollingInterval = settings.PollingInterval,

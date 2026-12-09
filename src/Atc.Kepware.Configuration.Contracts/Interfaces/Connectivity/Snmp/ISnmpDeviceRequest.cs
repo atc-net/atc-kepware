@@ -16,6 +16,11 @@ public interface ISnmpDeviceRequest : IDeviceRequestBase
     SnmpVersionType SnmpVersion { get; set; }
 
     /// <summary>
+    /// Gets or sets the device ID: the IP address or host name of the device (e.g., 192.168.1.1).
+    /// </summary>
+    string DeviceId { get; set; }
+
+    /// <summary>
     /// Gets or sets the port number for SNMP communications.
     /// </summary>
     /// <remarks>

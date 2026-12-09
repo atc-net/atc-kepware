@@ -10,6 +10,10 @@ internal sealed class SnmpDevice : DeviceBase, ISnmpDevice
     public SnmpVersionType SnmpVersion { get; set; }
 
     /// <inheritdoc />
+    [JsonPropertyName("servermain.DEVICE_ID_STRING")]
+    public string DeviceId { get; set; } = string.Empty;
+
+    /// <inheritdoc />
     [JsonPropertyName("snmp.DEVICE_COMMUNICATIONS_PORT")]
     public int Port { get; set; }
 
@@ -142,5 +146,5 @@ internal sealed class SnmpDevice : DeviceBase, ISnmpDevice
     public string? ExcludePorts { get; set; }
 
     public override string ToString()
-        => $"{base.ToString()}, {nameof(SnmpVersion)}: {SnmpVersion}, {nameof(Port)}: {Port}";
+        => $"{base.ToString()}, {nameof(DeviceId)}: {DeviceId}, {nameof(SnmpVersion)}: {SnmpVersion}, {nameof(Port)}: {Port}";
 }

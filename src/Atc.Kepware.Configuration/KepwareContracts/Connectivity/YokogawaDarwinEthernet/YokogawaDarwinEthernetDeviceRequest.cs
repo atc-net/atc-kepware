@@ -13,6 +13,10 @@ internal sealed class YokogawaDarwinEthernetDeviceRequest : DeviceRequestBase, I
     [JsonPropertyName("servermain.DEVICE_MODEL")]
     public YokogawaDarwinEthernetModel Model { get; set; } = YokogawaDarwinEthernetModel.Da100_1;
 
+    [Required]
+    [JsonPropertyName("servermain.DEVICE_ID_STRING")]
+    public string DeviceId { get; set; } = string.Empty;
+
     [JsonPropertyName("yokogawa_darwin.DEVICE_SPECIAL_DATA_HANDLING")]
     public YokogawaDarwinEthernetDataHandling DataHandling { get; set; } = YokogawaDarwinEthernetDataHandling.None;
 
@@ -35,5 +39,5 @@ internal sealed class YokogawaDarwinEthernetDeviceRequest : DeviceRequestBase, I
     public YokogawaDarwinEthernetTagDatabaseSource TagDatabaseSource { get; set; } = YokogawaDarwinEthernetTagDatabaseSource.PhysicalChannelNumber;
 
     public override string ToString()
-        => $"{base.ToString()}, {nameof(Model)}: {Model}, {nameof(DataHandling)}: {DataHandling}, {nameof(PollingInterval)}: {PollingInterval}, {nameof(StartMath)}: {StartMath}, {nameof(DateAndTime)}: {DateAndTime}, {nameof(DateFormat)}: {DateFormat}, {nameof(SetClock)}: {SetClock}, {nameof(TagDatabaseSource)}: {TagDatabaseSource}";
+        => $"{base.ToString()}, {nameof(DeviceId)}: {DeviceId}, {nameof(Model)}: {Model}, {nameof(DataHandling)}: {DataHandling}, {nameof(PollingInterval)}: {PollingInterval}, {nameof(StartMath)}: {StartMath}, {nameof(DateAndTime)}: {DateAndTime}, {nameof(DateFormat)}: {DateFormat}, {nameof(SetClock)}: {SetClock}, {nameof(TagDatabaseSource)}: {TagDatabaseSource}";
 }

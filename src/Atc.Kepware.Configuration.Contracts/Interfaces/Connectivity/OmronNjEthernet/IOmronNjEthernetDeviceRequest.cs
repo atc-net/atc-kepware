@@ -11,6 +11,11 @@ public interface IOmronNjEthernetDeviceRequest : IDeviceRequestBase
     OmronNjEthernetModel Model { get; set; }
 
     /// <summary>
+    /// Gets or sets the device ID: the IP address of the NJ controller, optionally followed by a CIP routing path (e.g., 192.168.1.1 or 10.10.110.2\1\0).
+    /// </summary>
+    string DeviceId { get; set; }
+
+    /// <summary>
     /// Gets or sets the TCP/IP port number on the target device.
     /// </summary>
     int Port { get; set; }

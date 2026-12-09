@@ -8,6 +8,9 @@ internal sealed class YokogawaCxEthernetDevice : DeviceBase, IYokogawaCxEthernet
     [JsonPropertyName("servermain.DEVICE_MODEL")]
     public YokogawaCxEthernetModel Model { get; set; } = YokogawaCxEthernetModel.Cx1006;
 
+    [JsonPropertyName("servermain.DEVICE_ID_STRING")]
+    public string DeviceId { get; set; } = string.Empty;
+
     [JsonPropertyName("yokogawa_cx.DEVICE_DATA_HANDLING")]
     public YokogawaCxEthernetDataHandling DataHandling { get; set; } = YokogawaCxEthernetDataHandling.None;
 
@@ -36,5 +39,5 @@ internal sealed class YokogawaCxEthernetDevice : DeviceBase, IYokogawaCxEthernet
     public string Password { get; set; } = string.Empty;
 
     public override string ToString()
-        => $"{base.ToString()}, {nameof(Model)}: {Model}, {nameof(DataHandling)}: {DataHandling}, {nameof(PollingInterval)}: {PollingInterval}, {nameof(StartMath)}: {StartMath}, {nameof(DateAndTime)}: {DateAndTime}, {nameof(DateFormat)}: {DateFormat}, {nameof(SetClock)}: {SetClock}, {nameof(TagDatabaseSource)}: {TagDatabaseSource}, {nameof(Username)}: {Username}";
+        => $"{base.ToString()}, {nameof(DeviceId)}: {DeviceId}, {nameof(Model)}: {Model}, {nameof(DataHandling)}: {DataHandling}, {nameof(PollingInterval)}: {PollingInterval}, {nameof(StartMath)}: {StartMath}, {nameof(DateAndTime)}: {DateAndTime}, {nameof(DateFormat)}: {DateFormat}, {nameof(SetClock)}: {SetClock}, {nameof(TagDatabaseSource)}: {TagDatabaseSource}, {nameof(Username)}: {Username}";
 }

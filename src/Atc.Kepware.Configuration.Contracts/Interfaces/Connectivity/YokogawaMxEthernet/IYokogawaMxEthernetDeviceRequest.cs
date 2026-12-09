@@ -11,6 +11,11 @@ public interface IYokogawaMxEthernetDeviceRequest : IDeviceRequestBase
     YokogawaMxEthernetModel Model { get; set; }
 
     /// <summary>
+    /// Gets or sets the device ID: the IP address of the device (e.g., 192.168.1.1).
+    /// </summary>
+    string DeviceId { get; set; }
+
+    /// <summary>
     /// Gets or sets a value indicating whether to stop MX when the server is exited.
     /// </summary>
     bool StopMxOnShutdown { get; set; }

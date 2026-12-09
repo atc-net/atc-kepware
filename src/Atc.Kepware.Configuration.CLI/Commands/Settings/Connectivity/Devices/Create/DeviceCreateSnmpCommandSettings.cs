@@ -2,6 +2,10 @@ namespace Atc.Kepware.Configuration.CLI.Commands.Settings.Connectivity.Devices.C
 
 public class DeviceCreateSnmpCommandSettings : DeviceCreateCommandBaseSettings
 {
+    [CommandOption("--device-id <DEVICE-ID>")]
+    [Description("Device ID (IP address or host name of the device, e.g., 192.168.1.1)")]
+    public string DeviceId { get; init; } = string.Empty;
+
     [CommandOption("--snmp-version [SNMP-VERSION]")]
     [Description("SNMP protocol version (V1, V2c, V3)")]
     public FlagValue<SnmpVersionType>? SnmpVersion { get; init; } = new();
@@ -66,6 +70,11 @@ public class DeviceCreateSnmpCommandSettings : DeviceCreateCommandBaseSettings
         if (!validationResult.Successful)
         {
             return validationResult;
+        }
+
+        if (string.IsNullOrEmpty(DeviceId))
+        {
+            return ValidationResult.Error("--device-id is required.");
         }
 
         if (Port < 1 || Port > 65535)

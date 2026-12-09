@@ -9,6 +9,9 @@ public class SnmpDevice : DeviceBase, ISnmpDevice
     public SnmpVersionType SnmpVersion { get; set; }
 
     /// <inheritdoc />
+    public string DeviceId { get; set; } = string.Empty;
+
+    /// <inheritdoc />
     public int Port { get; set; }
 
     /// <inheritdoc />
@@ -109,5 +112,5 @@ public class SnmpDevice : DeviceBase, ISnmpDevice
 
     /// <inheritdoc />
     public override string ToString()
-        => $"{base.ToString()}, {nameof(SnmpVersion)}: {SnmpVersion}, {nameof(Port)}: {Port}";
+        => $"{base.ToString()}, {nameof(DeviceId)}: {DeviceId}, {nameof(SnmpVersion)}: {SnmpVersion}, {nameof(Port)}: {Port}";
 }

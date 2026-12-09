@@ -9,6 +9,9 @@ public class YokogawaCxEthernetDevice : DeviceBase, IYokogawaCxEthernetDevice
     public YokogawaCxEthernetModel Model { get; set; } = YokogawaCxEthernetModel.Cx1006;
 
     /// <inheritdoc />
+    public string DeviceId { get; set; } = string.Empty;
+
+    /// <inheritdoc />
     public YokogawaCxEthernetDataHandling DataHandling { get; set; } = YokogawaCxEthernetDataHandling.None;
 
     /// <inheritdoc />

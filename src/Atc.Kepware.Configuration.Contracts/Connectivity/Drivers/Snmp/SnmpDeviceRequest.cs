@@ -17,6 +17,10 @@ public class SnmpDeviceRequest : DeviceRequestBase, ISnmpDeviceRequest
     public SnmpVersionType SnmpVersion { get; set; } = SnmpVersionType.V2c;
 
     /// <inheritdoc />
+    [Required]
+    public string DeviceId { get; set; } = string.Empty;
+
+    /// <inheritdoc />
     [Range(1, 65535)]
     public int Port { get; set; } = 161;
 
@@ -133,5 +137,5 @@ public class SnmpDeviceRequest : DeviceRequestBase, ISnmpDeviceRequest
 
     /// <inheritdoc />
     public override string ToString()
-        => $"{base.ToString()}, {nameof(SnmpVersion)}: {SnmpVersion}, {nameof(Port)}: {Port}";
+        => $"{base.ToString()}, {nameof(DeviceId)}: {DeviceId}, {nameof(SnmpVersion)}: {SnmpVersion}, {nameof(Port)}: {Port}";
 }

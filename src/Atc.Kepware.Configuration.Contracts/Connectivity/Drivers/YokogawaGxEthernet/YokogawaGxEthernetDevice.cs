@@ -9,6 +9,9 @@ public class YokogawaGxEthernetDevice : DeviceBase, IYokogawaGxEthernetDevice
     public YokogawaGxEthernetModel Model { get; set; } = YokogawaGxEthernetModel.Gx;
 
     /// <inheritdoc />
+    public string DeviceId { get; set; } = string.Empty;
+
+    /// <inheritdoc />
     public bool As1SecurityOption { get; set; }
 
     /// <inheritdoc />

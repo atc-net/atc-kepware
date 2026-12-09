@@ -83,6 +83,7 @@ public sealed class DeviceCreateSnmpCommand : AsyncCommand<DeviceCreateSnmpComma
                 : string.Empty,
 
             // SNMP Specific Settings
+            DeviceId = settings.DeviceId,
             SnmpVersion = settings.SnmpVersion is not null && settings.SnmpVersion.IsSet
                 ? settings.SnmpVersion.Value
                 : SnmpVersionType.V2c,

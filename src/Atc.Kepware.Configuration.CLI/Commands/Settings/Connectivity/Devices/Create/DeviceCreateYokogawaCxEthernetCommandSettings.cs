@@ -2,6 +2,10 @@ namespace Atc.Kepware.Configuration.CLI.Commands.Settings.Connectivity.Devices.C
 
 public class DeviceCreateYokogawaCxEthernetCommandSettings : DeviceCreateCommandBaseSettings
 {
+    [CommandOption("--device-id <DEVICE-ID>")]
+    [Description("Device ID (IP address of the device, e.g., 192.168.1.1)")]
+    public string DeviceId { get; init; } = string.Empty;
+
     [CommandOption("--model")]
     [Description("Device model")]
     [DefaultValue(YokogawaCxEthernetModel.Cx1006)]
@@ -51,4 +55,20 @@ public class DeviceCreateYokogawaCxEthernetCommandSettings : DeviceCreateCommand
     [Description("Password for device login")]
     [DefaultValue("")]
     public string DevicePassword { get; init; } = string.Empty;
+
+    public override ValidationResult Validate()
+    {
+        var validationResult = base.Validate();
+        if (!validationResult.Successful)
+        {
+            return validationResult;
+        }
+
+        if (string.IsNullOrEmpty(DeviceId))
+        {
+            return ValidationResult.Error("--device-id is required.");
+        }
+
+        return ValidationResult.Success();
+    }
 }

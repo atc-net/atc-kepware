@@ -9,6 +9,9 @@ public class OmronNjEthernetDevice : DeviceBase, IOmronNjEthernetDevice
     public OmronNjEthernetModel Model { get; set; } = OmronNjEthernetModel.OmronNj;
 
     /// <inheritdoc />
+    public string DeviceId { get; set; } = string.Empty;
+
+    /// <inheritdoc />
     public int Port { get; set; } = 44818;
 
     /// <inheritdoc />

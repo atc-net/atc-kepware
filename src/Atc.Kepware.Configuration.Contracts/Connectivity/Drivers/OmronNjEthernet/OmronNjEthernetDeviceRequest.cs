@@ -17,6 +17,10 @@ public class OmronNjEthernetDeviceRequest : DeviceRequestBase, IOmronNjEthernetD
     public OmronNjEthernetModel Model { get; set; } = OmronNjEthernetModel.OmronNj;
 
     /// <inheritdoc />
+    [Required]
+    public string DeviceId { get; set; } = string.Empty;
+
+    /// <inheritdoc />
     public int Port { get; set; } = 44818;
 
     /// <inheritdoc />

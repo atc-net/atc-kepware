@@ -13,6 +13,10 @@ internal sealed class YokogawaDxEthernetDeviceRequest : DeviceRequestBase, IYoko
     [JsonPropertyName("servermain.DEVICE_MODEL")]
     public YokogawaDxEthernetModel Model { get; set; } = YokogawaDxEthernetModel.Dx102;
 
+    [Required]
+    [JsonPropertyName("servermain.DEVICE_ID_STRING")]
+    public string DeviceId { get; set; } = string.Empty;
+
     [JsonPropertyName("yokogawa_dx.DEVICE_SPECIAL_DATA_HANDLING")]
     public YokogawaDxEthernetDataHandling DataHandling { get; set; } = YokogawaDxEthernetDataHandling.None;
 
@@ -50,5 +54,5 @@ internal sealed class YokogawaDxEthernetDeviceRequest : DeviceRequestBase, IYoko
     public YokogawaDxEthernetUserFunction UserFunction { get; set; } = YokogawaDxEthernetUserFunction.Monitor;
 
     public override string ToString()
-        => $"{base.ToString()}, {nameof(Model)}: {Model}, {nameof(DataHandling)}: {DataHandling}, {nameof(PollingInterval)}: {PollingInterval}, {nameof(StartMath)}: {StartMath}, {nameof(DateAndTime)}: {DateAndTime}, {nameof(DateFormat)}: {DateFormat}, {nameof(SetClock)}: {SetClock}, {nameof(TagDatabaseSource)}: {TagDatabaseSource}, {nameof(As1SecurityOption)}: {As1SecurityOption}, {nameof(Username)}: {Username}, {nameof(UserId)}: {UserId}, {nameof(UserFunction)}: {UserFunction}";
+        => $"{base.ToString()}, {nameof(DeviceId)}: {DeviceId}, {nameof(Model)}: {Model}, {nameof(DataHandling)}: {DataHandling}, {nameof(PollingInterval)}: {PollingInterval}, {nameof(StartMath)}: {StartMath}, {nameof(DateAndTime)}: {DateAndTime}, {nameof(DateFormat)}: {DateFormat}, {nameof(SetClock)}: {SetClock}, {nameof(TagDatabaseSource)}: {TagDatabaseSource}, {nameof(As1SecurityOption)}: {As1SecurityOption}, {nameof(Username)}: {Username}, {nameof(UserId)}: {UserId}, {nameof(UserFunction)}: {UserFunction}";
 }

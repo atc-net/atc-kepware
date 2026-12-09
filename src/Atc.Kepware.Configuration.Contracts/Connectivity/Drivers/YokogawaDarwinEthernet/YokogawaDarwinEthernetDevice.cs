@@ -9,6 +9,9 @@ public class YokogawaDarwinEthernetDevice : DeviceBase, IYokogawaDarwinEthernetD
     public YokogawaDarwinEthernetModel Model { get; set; } = YokogawaDarwinEthernetModel.Da100_1;
 
     /// <inheritdoc />
+    public string DeviceId { get; set; } = string.Empty;
+
+    /// <inheritdoc />
     public YokogawaDarwinEthernetDataHandling DataHandling { get; set; } = YokogawaDarwinEthernetDataHandling.None;
 
     /// <inheritdoc />

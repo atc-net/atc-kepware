@@ -83,6 +83,7 @@ public sealed class DeviceCreateYokogawaMwEthernetCommand : AsyncCommand<DeviceC
                 : string.Empty,
 
             // Yokogawa MW Ethernet Specific Settings
+            DeviceId = settings.DeviceId,
             Model = settings.Model,
             DataHandling = settings.DataHandling,
             StartMath = settings.StartMath,

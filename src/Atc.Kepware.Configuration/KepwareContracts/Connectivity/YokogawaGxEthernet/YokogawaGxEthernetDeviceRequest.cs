@@ -13,6 +13,10 @@ internal sealed class YokogawaGxEthernetDeviceRequest : DeviceRequestBase, IYoko
     [JsonPropertyName("servermain.DEVICE_MODEL")]
     public YokogawaGxEthernetModel Model { get; set; } = YokogawaGxEthernetModel.Gx;
 
+    [Required]
+    [JsonPropertyName("servermain.DEVICE_ID_STRING")]
+    public string DeviceId { get; set; } = string.Empty;
+
     [JsonPropertyName("yokogawa_gx.DEVICE_AS1_SECURITY_OPTION")]
     public bool As1SecurityOption { get; set; }
 
@@ -26,5 +30,5 @@ internal sealed class YokogawaGxEthernetDeviceRequest : DeviceRequestBase, IYoko
     public string UserId { get; set; } = string.Empty;
 
     public override string ToString()
-        => $"{base.ToString()}, {nameof(Model)}: {Model}, {nameof(As1SecurityOption)}: {As1SecurityOption}, {nameof(Username)}: {Username}";
+        => $"{base.ToString()}, {nameof(DeviceId)}: {DeviceId}, {nameof(Model)}: {Model}, {nameof(As1SecurityOption)}: {As1SecurityOption}, {nameof(Username)}: {Username}";
 }

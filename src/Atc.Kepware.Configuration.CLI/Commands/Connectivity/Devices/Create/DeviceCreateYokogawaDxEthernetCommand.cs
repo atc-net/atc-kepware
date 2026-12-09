@@ -83,6 +83,7 @@ public sealed class DeviceCreateYokogawaDxEthernetCommand : AsyncCommand<DeviceC
                 : string.Empty,
 
             // Yokogawa DX Ethernet Specific Settings
+            DeviceId = settings.DeviceId,
             Model = settings.Model,
             DataHandling = settings.DataHandling,
             PollingInterval = settings.PollingInterval,
