@@ -4,6 +4,7 @@ global using System.Reflection;
 global using System.Text.Json;
 global using System.Text.RegularExpressions;
 global using Atc.Kepware.Configuration.CLI;
+global using Atc.Kepware.Configuration.CLI.Commands.Connectivity.Devices.Create;
 global using Atc.Kepware.Configuration.CLI.Commands.Settings;
 global using Atc.Kepware.Configuration.CLI.Commands.Settings.Connectivity;
 global using Atc.Kepware.Configuration.CLI.Commands.Settings.Connectivity.Channels.Create;
@@ -15,6 +16,7 @@ global using Atc.Kepware.Configuration.CLI.Commands.Settings.IotGateway.IotAgent
 global using Atc.Kepware.Configuration.CLI.Commands.Settings.IotGateway.IotItem.Update;
 global using Atc.Kepware.Configuration.Contracts;
 global using Atc.Kepware.Configuration.Contracts.Connectivity;
+global using Atc.Kepware.Configuration.Contracts.Connectivity.Drivers.Iec61850MmsClient;
 global using Atc.Kepware.Configuration.Options;
 global using Atc.Kepware.Configuration.Services;
 global using Mapster;

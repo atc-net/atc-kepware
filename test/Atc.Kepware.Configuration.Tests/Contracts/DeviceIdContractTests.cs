@@ -11,6 +11,7 @@ public sealed class DeviceIdContractTests
 
     public static TheoryData<string> Drivers
         => new(
+            "Iec61850MmsClient",
             "OmronNjEthernet",
             "SimaticTi505Ethernet",
             "Snmp",

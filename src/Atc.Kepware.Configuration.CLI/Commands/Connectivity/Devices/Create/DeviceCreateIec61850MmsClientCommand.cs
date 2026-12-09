@@ -81,5 +81,8 @@ public sealed class DeviceCreateIec61850MmsClientCommand : AsyncCommand<DeviceCr
             Description = settings.Description is not null && settings.Description.IsSet
                 ? settings.Description.Value
                 : string.Empty,
+
+            // IEC 61850 MMS Client Specific Settings
+            DeviceId = settings.DeviceId,
         };
 }
