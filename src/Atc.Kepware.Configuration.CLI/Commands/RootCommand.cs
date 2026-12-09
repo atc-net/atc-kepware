@@ -10,11 +10,10 @@ public class RootCommand : AsyncCommand<RootCommandSettings>
         ArgumentNullException.ThrowIfNull(context);
         ArgumentNullException.ThrowIfNull(settings);
 
-        return ExecuteInternalAsync(settings, cancellationToken);
+        return ExecuteInternalAsync(cancellationToken);
     }
 
     private static async Task<int> ExecuteInternalAsync(
-        RootCommandSettings settings,
         CancellationToken cancellationToken)
     {
         if (!await NetworkInformationHelper.HasConnectionAsync(cancellationToken))
@@ -23,22 +22,7 @@ public class RootCommand : AsyncCommand<RootCommandSettings>
             return ConsoleExitStatusCodes.Failure;
         }
 
-        if (settings.IsOptionValueTrue(settings.Version))
-        {
-            try
-            {
-                HandleVersionOption();
-            }
-            catch
-            {
-                return ConsoleExitStatusCodes.Failure;
-            }
-        }
-
         await Task.Delay(1, cancellationToken);
         return ConsoleExitStatusCodes.Success;
     }
-
-    private static void HandleVersionOption()
-        => System.Console.WriteLine(CliHelper.GetCurrentVersion().ToString());
 }
