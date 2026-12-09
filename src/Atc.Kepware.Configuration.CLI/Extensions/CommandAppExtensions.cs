@@ -34,6 +34,9 @@ public static class CommandAppExtensions
             ConfigureChannelGetCommands(node);
             ConfigureChannelCreateCommands(node);
 
+            node.AddCommand<ChannelsGetCommand>("all")
+                .IsHidden();
+
             node
                 .AddCommand<ChannelDeleteCommand>("delete")
                 .WithDescription("Delete channel");
@@ -45,9 +48,9 @@ public static class CommandAppExtensions
         {
             get.SetDescription("Operations related to retrieving channels.");
 
-            node.AddCommand<ChannelsGetCommand>("all")
+            get.AddCommand<ChannelsGetCommand>("all")
                 .WithDescription("Retrieve all channels")
-                .WithExample("connectivity channels get all");
+                .WithExample("connectivity channels get all -s [server-url]");
 
             ConfigureChannelGetAllenBradley(get);
             ConfigureChannelGetSiemens(get);
@@ -807,6 +810,9 @@ public static class CommandAppExtensions
             ConfigureDeviceGetCommands(node);
             ConfigureDeviceCreateCommands(node);
 
+            node.AddCommand<DevicesGetByChannelCommand>("all")
+                .IsHidden();
+
             node
                 .AddCommand<DeviceDeleteCommand>("delete")
                 .WithDescription("Delete device from channel");
@@ -818,7 +824,7 @@ public static class CommandAppExtensions
         {
             get.SetDescription("Operations related to retrieving devices.");
 
-            node.AddCommand<DevicesGetByChannelCommand>("all")
+            get.AddCommand<DevicesGetByChannelCommand>("all")
                 .WithDescription("Retrieve all devices by channel-name")
                 .WithExample("connectivity devices get all -s [server-url] --channel-name [channelName]");
 

@@ -1,6 +1,7 @@
 global using System.Diagnostics;
 global using System.Diagnostics.CodeAnalysis;
 global using System.Reflection;
+global using System.Text.RegularExpressions;
 global using Atc.Kepware.Configuration.CLI;
 global using Atc.Kepware.Configuration.CLI.Commands.Settings;
 global using Atc.Kepware.Configuration.CLI.Commands.Settings.Connectivity;

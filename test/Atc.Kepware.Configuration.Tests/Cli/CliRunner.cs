@@ -3,7 +3,7 @@ namespace Atc.Kepware.Configuration.Tests.Cli;
 /// <summary>
 /// Runs the built <c>atc-kepware-configuration</c> as a process, as a user or a script would.
 /// </summary>
-internal static class CliRunner
+internal static partial class CliRunner
 {
     private static readonly string CliAssembly = Path.Combine(AppContext.BaseDirectory, "atc-kepware-configuration.dll");
 
@@ -30,6 +30,19 @@ internal static class CliRunner
         var standardError = process.StandardError.ReadToEndAsync(cancellationToken);
         await process.WaitForExitAsync(cancellationToken);
 
-        return new CliResult(process.ExitCode, await standardOutput, await standardError);
+        return new CliResult(
+            process.ExitCode,
+            RemoveAnsiCodes(await standardOutput),
+            RemoveAnsiCodes(await standardError));
     }
+
+    /// <summary>
+    /// Removes ANSI escape codes. On a CI server such as GitHub Actions, Spectre.Console colors the output even when
+    /// it is redirected, and the tests read the text.
+    /// </summary>
+    private static string RemoveAnsiCodes(string text)
+        => AnsiCode().Replace(text, string.Empty);
+
+    [GeneratedRegex(@"\x1B\[[0-?]*[ -/]*[@-~]", RegexOptions.None, matchTimeoutMilliseconds: 1000)]
+    private static partial Regex AnsiCode();
 }
