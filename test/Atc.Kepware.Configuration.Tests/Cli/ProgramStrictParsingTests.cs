@@ -23,7 +23,7 @@ public sealed class ProgramStrictParsingTests
 
         // Assert
         var output = result.StandardOutput + result.StandardError;
-        result.ExitCode.Should().NotBe(0);
+        result.ExitCode.Should().Be(1);
         output.Should().Contain("Unknown option 'bogus'");
         output.Should().NotContain("Failed to retrieve");
     }
