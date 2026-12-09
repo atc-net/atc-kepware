@@ -14,7 +14,7 @@ public class IotItemCommandBaseSettings : KepwareBaseCommandSettings
             return validationResult;
         }
 
-        var isValidName = IsValidName(IotAgentName);
+        var isValidName = IsValidName("--iot-agent-name", IotAgentName);
         return isValidName.Successful
             ? ValidationResult.Success()
             : isValidName;

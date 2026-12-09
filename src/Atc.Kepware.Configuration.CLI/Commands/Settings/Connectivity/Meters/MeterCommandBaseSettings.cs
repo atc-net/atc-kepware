@@ -14,7 +14,7 @@ public class MeterCommandBaseSettings : ChannelAndDeviceCommandBaseSettings
             return validationResult;
         }
 
-        var isValidMeterGroupName = IsValidName("meter-group-name", MeterGroupName);
+        var isValidMeterGroupName = IsValidName("--meter-group-name", MeterGroupName);
         return isValidMeterGroupName.Successful
             ? ValidationResult.Success()
             : isValidMeterGroupName;

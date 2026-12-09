@@ -14,7 +14,7 @@ public class DevicesGetCommandSettings : KepwareBaseCommandSettings
             return validationResult;
         }
 
-        var isValidName = IsValidName(ChannelName);
+        var isValidName = IsValidName("--channel-name", ChannelName);
         return isValidName.Successful
             ? ValidationResult.Success()
             : isValidName;

@@ -25,7 +25,7 @@ public class TagsSearchCommandSettings : KepwareBaseCommandSettings
         if (!"*".Equals(ChannelName, StringComparison.Ordinal) ||
             !string.IsNullOrEmpty(ChannelName))
         {
-            var isValidChannelName = IsValidName("channel-name", ChannelName);
+            var isValidChannelName = IsValidName("--channel-name", ChannelName);
             if (!isValidChannelName.Successful)
             {
                 return isValidChannelName;
@@ -35,7 +35,7 @@ public class TagsSearchCommandSettings : KepwareBaseCommandSettings
         if (!"*".Equals(ChannelName, StringComparison.Ordinal) ||
             !string.IsNullOrEmpty(DeviceName))
         {
-            var isValidDeviceName = IsValidName("device-name", DeviceName);
+            var isValidDeviceName = IsValidName("--device-name", DeviceName);
             if (!isValidDeviceName.Successful)
             {
                 return isValidDeviceName;

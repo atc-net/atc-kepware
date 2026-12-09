@@ -18,13 +18,13 @@ public class DeviceDeleteCommandSettings : KepwareBaseCommandSettings
             return validationResult;
         }
 
-        var isValidChannelName = IsValidName("channel-name", ChannelName);
+        var isValidChannelName = IsValidName("--channel-name", ChannelName);
         if (!isValidChannelName.Successful)
         {
             return isValidChannelName;
         }
 
-        var isValidDeviceName = IsValidName("device-name", DeviceName);
+        var isValidDeviceName = IsValidName("--device-name", DeviceName);
         if (!isValidDeviceName.Successful)
         {
             return isValidDeviceName;

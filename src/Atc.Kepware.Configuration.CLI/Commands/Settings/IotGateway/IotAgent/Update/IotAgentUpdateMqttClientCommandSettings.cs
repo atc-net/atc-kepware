@@ -78,7 +78,7 @@ public sealed class IotAgentUpdateMqttClientCommandSettings : IotAgentUpdateComm
         if ((MqttUserName is not null && MqttUserName.IsSet && MqttPassword is not null && !MqttPassword.IsSet) ||
             (MqttUserName is not null && !MqttUserName.IsSet && MqttPassword is not null && MqttPassword.IsSet))
         {
-            return ValidationResult.Error("Both mqtt-username and mqtt-password must be set.");
+            return ValidationResult.Error("--mqtt-username and --mqtt-password must be given together.");
         }
 
         return ValidationResult.Success();

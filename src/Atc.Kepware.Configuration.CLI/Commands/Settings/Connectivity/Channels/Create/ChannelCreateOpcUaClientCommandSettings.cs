@@ -68,10 +68,10 @@ public class ChannelCreateOpcUaClientCommandSettings : ChannelCreateCommandBaseS
         if (ServerSecurityPolicy is not null &&
             ServerSecurityPolicy.IsSet &&
             ServerSecurityPolicy.Value != OpcUaServerSecurityPolicyType.None &&
-            ((UserName is not null && UserName.IsSet && Password is not null && !Password.IsSet) ||
-             (UserName is not null && !UserName.IsSet && Password is not null && Password.IsSet)))
+            ((OpcUaUserName is not null && OpcUaUserName.IsSet && OpcUaPassword is not null && !OpcUaPassword.IsSet) ||
+             (OpcUaUserName is not null && !OpcUaUserName.IsSet && OpcUaPassword is not null && OpcUaPassword.IsSet)))
         {
-            return ValidationResult.Error("Both username and password must be set when ServerSecurityPolicy is in effect.");
+            return ValidationResult.Error("--opc-ua-username and --opc-ua-password must be given together when --server-security-policy is not None.");
         }
 
         return ValidationResult.Success();
