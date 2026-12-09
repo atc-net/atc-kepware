@@ -120,12 +120,14 @@ public sealed partial class KepwareConfigurationClient : IKepwareConfigurationCl
             }
 
             var errorResponseString = await response.Content.ReadAsStringAsync(cancellationToken);
+
             if (response.Content.Headers.ContentType?.MediaType == MediaTypeNames.Application.Json)
             {
                 var errorResponse = JsonSerializer.Deserialize<ErrorResponse>(errorResponseString, jsonSerializerOptions);
                 if (errorResponse is not null)
                 {
                     var codeMessage = errorResponse.GetCodeAndMessage();
+
                     if (response.StatusCode == HttpStatusCode.NotFound)
                     {
                         if (shouldLogNotFound)
@@ -191,6 +193,7 @@ public sealed partial class KepwareConfigurationClient : IKepwareConfigurationCl
             }
 
             var errorResponseString = await response.Content.ReadAsStringAsync(cancellationToken);
+
             if (response.Content.Headers.ContentType?.MediaType == MediaTypeNames.Application.Json)
             {
                 var errorResponse = JsonSerializer.Deserialize<ErrorResponse>(errorResponseString, jsonSerializerOptions);
@@ -241,6 +244,7 @@ public sealed partial class KepwareConfigurationClient : IKepwareConfigurationCl
             }
 
             var errorResponseString = await response.Content.ReadAsStringAsync(cancellationToken);
+
             if (response.Content.Headers.ContentType?.MediaType == MediaTypeNames.Application.Json)
             {
                 var errorResponse = JsonSerializer.Deserialize<ErrorResponse>(errorResponseString, jsonSerializerOptions);
@@ -283,6 +287,7 @@ public sealed partial class KepwareConfigurationClient : IKepwareConfigurationCl
             }
 
             var errorResponseString = await response.Content.ReadAsStringAsync(cancellationToken);
+
             if (response.Content.Headers.ContentType?.MediaType == MediaTypeNames.Application.Json)
             {
                 var errorResponse = JsonSerializer.Deserialize<ErrorResponse>(errorResponseString, jsonSerializerOptions);

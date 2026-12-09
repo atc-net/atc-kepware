@@ -274,6 +274,7 @@ public sealed partial class KepwareConfigurationClient
                 foreach (var kepwareTagGroup in tagGroupResult.Data!)
                 {
                     var tagGroup = kepwareTagGroup.Adapt<TagGroup>();
+
                     if (maxDepth >= currentDepth && kepwareTagGroup.TagCountInTree > 0)
                     {
                         await IterateTagGroup(
@@ -310,6 +311,7 @@ public sealed partial class KepwareConfigurationClient
         }
 
         const int maxDepth = 1000;
+
         if (string.IsNullOrEmpty(channelName) ||
             "*".Equals(channelName, StringComparison.Ordinal))
         {
@@ -614,6 +616,7 @@ public sealed partial class KepwareConfigurationClient
         }
 
         var searchResults = new List<string>();
+
         foreach (var channelName in channelResult.Data!
                      .Select(x => x.Name)
                      .OrderBy(x => x, StringComparer.OrdinalIgnoreCase))
@@ -649,6 +652,7 @@ public sealed partial class KepwareConfigurationClient
         }
 
         var searchResults = new List<string>();
+
         foreach (var deviceName in devicesResult.Data!
                      .Select(x => x.Name)
                      .OrderBy(x => x, StringComparer.OrdinalIgnoreCase))
@@ -739,6 +743,7 @@ public sealed partial class KepwareConfigurationClient
         }
 
         var testTagGroupStructure = new List<string>();
+
         foreach (var tagGroup in tagGroupStructure)
         {
             var isTagGroupDefinedResult = await IsTagGroupDefined(channelName, deviceName, tagGroup, testTagGroupStructure.ToArray(), cancellationToken);
@@ -992,6 +997,7 @@ public sealed partial class KepwareConfigurationClient
         string[] tagGroupStructure)
     {
         string tagPath;
+
         switch (tagGroupStructure.Length)
         {
             case 0:
@@ -1017,6 +1023,7 @@ public sealed partial class KepwareConfigurationClient
         string[] tagGroupStructure)
     {
         string tagPath;
+
         switch (tagGroupStructure.Length)
         {
             case 0:
