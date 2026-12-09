@@ -8,6 +8,9 @@ internal sealed class GeEthernetDevice : DeviceBase, IGeEthernetDevice
     [JsonPropertyName("servermain.DEVICE_MODEL")]
     public GeEthernetModel Model { get; set; } = GeEthernetModel.PacSystems;
 
+    [JsonPropertyName("servermain.DEVICE_ID_STRING")]
+    public string DeviceId { get; set; } = string.Empty;
+
     [JsonPropertyName("ge_ethernet.DEVICE_PORT_NUMBER")]
     public int PortNumber { get; set; }
 
@@ -30,5 +33,5 @@ internal sealed class GeEthernetDevice : DeviceBase, IGeEthernetDevice
     public int CpuSlotLocation { get; set; }
 
     public override string ToString()
-        => $"{base.ToString()}, {nameof(Model)}: {Model}";
+        => $"{base.ToString()}, {nameof(DeviceId)}: {DeviceId}, {nameof(Model)}: {Model}";
 }

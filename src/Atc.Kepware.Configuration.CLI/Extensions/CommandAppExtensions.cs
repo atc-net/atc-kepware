@@ -1411,7 +1411,7 @@ public static class CommandAppExtensions
         node
             .AddCommand<DeviceCreateGeEthernetCommand>("geethernet")
             .WithDescription("Creates a GE Ethernet device (if not exists).")
-            .WithExample("connectivity devices create geethernet -s [server-url] --channel-name [channelName] --device-name [deviceName]");
+            .WithExample("connectivity devices create geethernet -s [server-url] --channel-name [channelName] --device-name [deviceName] --device-id [deviceId]");
 
         node
             .AddCommand<DeviceCreateGeEthernetGlobalDataCommand>("geethernetglobaldata")

@@ -9,6 +9,7 @@ public sealed class DeviceCreateDeviceIdCommandSettingsTests
 
     public static TheoryData<string> Drivers
         => new(
+            "geethernet",
             "omronnjethernet",
             "simaticti505ethernet",
             "snmp",
@@ -49,6 +50,7 @@ public sealed class DeviceCreateDeviceIdCommandSettingsTests
         string deviceId)
         => driver switch
         {
+            "geethernet" => new DeviceCreateGeEthernetCommandSettings { ServerUrl = ServerUrl, ChannelName = "MyChannel", DeviceName = "MyDevice", DeviceId = deviceId },
             "omronnjethernet" => new DeviceCreateOmronNjEthernetCommandSettings { ServerUrl = ServerUrl, ChannelName = "MyChannel", DeviceName = "MyDevice", DeviceId = deviceId },
             "simaticti505ethernet" => new DeviceCreateSimaticTi505EthernetCommandSettings { ServerUrl = ServerUrl, ChannelName = "MyChannel", DeviceName = "MyDevice", DeviceId = deviceId },
             "snmp" => new DeviceCreateSnmpCommandSettings { ServerUrl = ServerUrl, ChannelName = "MyChannel", DeviceName = "MyDevice", DeviceId = deviceId, Port = 161, ItemsPerRequest = 25 },

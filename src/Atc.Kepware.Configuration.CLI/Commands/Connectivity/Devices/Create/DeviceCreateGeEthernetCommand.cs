@@ -83,6 +83,7 @@ public sealed class DeviceCreateGeEthernetCommand : AsyncCommand<DeviceCreateGeE
                 : string.Empty,
 
             // GE Ethernet Specific Settings
+            DeviceId = settings.DeviceId,
             Model = settings.Model,
         };
 }
