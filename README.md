@@ -476,7 +476,7 @@ atc-kepware-configuration connectivity devices get all -s <server-url> --channel
 atc-kepware-configuration connectivity tags get -s <server-url> --channel-name MyChannel --device-name MyDevice
 
 # Search for tags
-atc-kepware-configuration connectivity tags search -s <server-url> --search "*Temperature*"
+atc-kepware-configuration connectivity tags search -s <server-url> --query "*Temperature*"
 
 # Create a tag
 atc-kepware-configuration connectivity tags create tag -s <server-url> \
@@ -526,7 +526,7 @@ atc-kepware-configuration iot-gateway iot-item rest-client create -s <server-url
     --scan-rate 5000
 
 # List all items for an agent
-atc-kepware-configuration iot-gateway iot-item rest-client all -s <server-url> --iot-agent-name MyAgent
+atc-kepware-configuration iot-gateway iot-item rest-client all -s <server-url> --name MyAgent
 ```
 
 Use `--help` on any command for detailed options:
